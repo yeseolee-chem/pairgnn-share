@@ -91,6 +91,7 @@ bash pipeline/run_all.sh          # labels → cr2 → tables; 마지막 줄 OVE
 export PAIRGNN_SCRATCH=$PAIRGNN_WORK/pairgnn     # 빈 새 폴더
 for k in 0 1 2 3 4; do $PY_PAIRGNN pipeline/model/scripts/train_cv.py --fold $k; done
 $PY_PAIRGNN pipeline/model/scripts/evaluate.py          # CV 점수 → $PAIRGNN_SCRATCH/cv/metrics.csv
+$PY_PAIRGNN pipeline/model/scripts/table_facts.py       # 슬라이드·논문이 인용하는 |P|, fold별 test 짝, 닫힘 오차 (표만 읽음)
 $PY_PAIRGNN pipeline/model/scripts/train_final.py       # 반응 전체로 최종 네트워크 → $PAIRGNN_SCRATCH/final
 
 # 3. baseline (CPU)

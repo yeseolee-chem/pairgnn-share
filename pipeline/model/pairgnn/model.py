@@ -1,7 +1,7 @@
-"""The network: Enc_theta = Read o MP^(L-1) o ... o MP^(0) o Init, the pair head Pi_theta and R.
+"""The network: Enc_theta(x_i) = Read(MP^(L-1) o ... o MP^(0) o Init(X_i); x^g_i), the pair head Pi_theta and R.
 
-    r_i   = Enc_theta(x_i)                              one vector per reaction
-    z_ij  = Pi_theta(r_i, r_j) = 1/2 [Psi(r_i || r_j) - Psi(r_j || r_i)]   antisymmetric
+    r_i   = Enc_theta(x_i)                              one vector per reaction; Read also takes the global features x^g_i
+    z_ij  = Pi_theta(r_i, r_j) = 1/2 [Psi(r_i || r_j) - Psi(r_j || r_i)]   antisymmetric (exactly in eval mode, see PairGNN)
     y^_ij = R(z_ij) = s * z_ij,  y^bar_ij = sum_c y^_ij,c                   kcal/mol
 """
 from __future__ import annotations

@@ -55,7 +55,9 @@ def read_cores(path: Path = K.DATA / "cores.csv") -> pd.DataFrame:
 
 # ================================================================== pairs P and targets y_ij
 def within_family_pairs(families: dict, reactions) -> np.ndarray:
-    """P restricted to ``reactions``: every (i, j) with i < j of two reactions in a common family.
+    """P restricted to ``reactions``: every (i, j) with i < j of two reactions in a common family,
+    P = {(i, j) : i < j, some family F holds both i and j}. This is not "Phi(i) = Phi(j)": a reaction with
+    R1 = R2 = H sits in two families (see read_families), so Phi is not a function.
     Returns [n, 2] rxn_ids sorted by (i, j); a pair reachable through two families is counted once."""
     chosen = {int(r) for r in reactions}
     pairs = set()
