@@ -1,0 +1,118 @@
+{
+ "mid": "V0143",
+ "key": "dipole:[CH2-][N+](C)=CBr",
+ "kind": "dipole",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 11,
+ "n_rxn": 7,
+ "e_min_eh": -2746.618332069506,
+ "n_forms": 2,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T01200",
+   "rep_frag": 1,
+   "rep_rxn": 1001200,
+   "e_label_eh": -2746.618332069506,
+   "e_hf_eh": -2743.598603167953,
+   "sig": "[CH2-]/[N+](C)=C\\Br",
+   "n_members": 5,
+   "members": [
+    "T01200/frag1",
+    "T01247/frag1",
+    "T01370/frag1",
+    "T01118/frag1",
+    "T01159/frag1"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -16.428251293552
+  },
+  {
+   "idx": 1,
+   "rep_job": "T01369",
+   "rep_frag": 1,
+   "rep_rxn": 1001369,
+   "e_label_eh": -2746.611638561283,
+   "e_hf_eh": -2743.592679177137,
+   "sig": "[CH2-]/[N+](C)=C/Br",
+   "n_members": 2,
+   "members": [
+    "T01369/frag1",
+    "T01248/frag1"
+   ],
+   "status": "stereo",
+   "e_xtb_eh": null
+  }
+ ],
+ "conf_counts": {
+  "n_run": 304,
+  "n_xtb_ok": 304,
+  "graph": 0,
+  "stereo": 129,
+  "stereo_error": 0,
+  "valid": 174,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 175,
+   "stereo": 129
+  },
+  "wall_s": 5.350013017654419,
+  "busy_s": 41.264318227767944
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.028817415237426758
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 300,
+  "after_prune_rmsd": 2,
+  "n_forms": 2,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 1.9511282444000244
+ },
+ "dedupe": {
+  "n_examined": 174,
+  "n_dup_of_form": 174,
+  "n_dup_of_search": 0,
+  "n_chosen": 0,
+  "wall_s": 0.16395950317382812,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on (E_min source signature; the D1 references carry 2)",
+ "n_chosen": 0,
+ "n_dft_started": 0,
+ "n_dft_fail": 0,
+ "n_ok": 0,
+ "statuses": {},
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [],
+ "v_best": null,
+ "repro": null,
+ "core_h": {
+  "alloc": 0.01667152722676595,
+  "busy": 0.01586218986246321,
+  "by_stage": {
+   "conf": 0.01667152722676595,
+   "opt": 0.0,
+   "freq": 0.0,
+   "sp": 0.0
+  }
+ },
+ "finished": "2026-10-23 14:39:45"
+}

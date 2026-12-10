@@ -1,0 +1,11 @@
+# PY_SKLEARN - the baseline only. Python 3.11.16
+# tensorflow / keras / keras-tuner run EB-NN4.
+scikit-learn==1.3.1
+numpy==1.26.0
+pandas==2.1.1
+pyarrow==17.0.0
+scipy==1.16.3
+joblib==1.6.0
+tensorflow==2.16.1
+keras==3.3.3
+keras-tuner==1.4.7

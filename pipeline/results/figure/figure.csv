@@ -1,0 +1,13 @@
+panel,key,model,set,target,label,n,mae,mae_lo,mae_hi,mae_zero,r,axis_lo,axis_hi,density_max,source
+a,ours,Our model,all,strain,Strain,275303,0.9452546428609052,0.8367395432230389,1.0537538424072583,2.0431696534120434,,,,,/gpfs/tmp_cpu2/yeseo1ee/pairgnn_v3/cv/metrics.csv
+a,ours,Our model,all,inter,Interaction,275303,0.8672399860254238,0.7695092728094083,0.9679595177010453,1.4802680191674942,,,,,/gpfs/tmp_cpu2/yeseo1ee/pairgnn_v3/cv/metrics.csv
+a,ours,Our model,all,solv,Solvation,275303,0.7037058109877736,0.6153078207702429,0.7850855912994839,1.0796102953752287,,,,,/gpfs/tmp_cpu2/yeseo1ee/pairgnn_v3/cv/metrics.csv
+a,ours,Our model,all,barrier,Barrier,275303,0.9147559866719134,0.7988129331036874,1.029875969415795,1.9507542013647885,,,,,/gpfs/tmp_cpu2/yeseo1ee/pairgnn_v3/cv/metrics.csv
+a,baseline,Baseline model,all,strain,Strain,275303,1.175196747201194,1.0784902924890996,1.2743189066789824,2.0431696534120434,,,,,/gpfs/tmp_cpu2/yeseo1ee/pgshare_verify/work_v3/baseline/eval/metrics.csv
+a,baseline,Baseline model,all,inter,Interaction,275303,1.0646888537976609,0.9689535861928443,1.1580476657805845,1.4802680191674942,,,,,/gpfs/tmp_cpu2/yeseo1ee/pgshare_verify/work_v3/baseline/eval/metrics.csv
+a,baseline,Baseline model,all,solv,Solvation,275303,0.9058565075242387,0.8088094300293532,0.9982590074778627,1.0796102953752287,,,,,/gpfs/tmp_cpu2/yeseo1ee/pgshare_verify/work_v3/baseline/eval/metrics.csv
+a,baseline,Baseline model,all,barrier,Barrier,275303,1.15440953205613,1.0457853154088559,1.2642956789942659,1.9507542013647885,,,,,/gpfs/tmp_cpu2/yeseo1ee/pgshare_verify/work_v3/baseline/eval/metrics.csv
+b,ours,Our model,all,strain,Strain,275303,0.9452546428609052,,,,0.8825022823924095,-28.73793472554477,23.233847540524494,40218.0,/gpfs/tmp_cpu2/yeseo1ee/pairgnn_v3/cv
+b,ours,Our model,all,inter,Interaction,275303,0.8672399860254238,,,,0.7432703819128075,-20.454316666733348,22.106610949894602,29580.0,/gpfs/tmp_cpu2/yeseo1ee/pairgnn_v3/cv
+b,ours,Our model,all,solv,Solvation,275303,0.7037058109877736,,,,0.7117404755501129,-16.606507819911858,24.01960354194577,64242.0,/gpfs/tmp_cpu2/yeseo1ee/pairgnn_v3/cv
+b,ours,Our model,all,barrier,Barrier,275303,0.9147559866719134,,,,0.8765408115352575,-24.821147684443744,26.307376061275534,41835.0,/gpfs/tmp_cpu2/yeseo1ee/pairgnn_v3/cv

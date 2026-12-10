@@ -1,0 +1,139 @@
+{
+ "mid": "V0057",
+ "key": "dipolarophile:CN(C)c1cccc(C2=CC3CCC2C3)c1",
+ "kind": "dipolarophile",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 35,
+ "n_rxn": 14,
+ "e_min_eh": -637.63373294556,
+ "n_forms": 3,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T06582",
+   "rep_frag": 2,
+   "rep_rxn": 1006582,
+   "e_label_eh": -637.63373294556,
+   "e_hf_eh": -633.774319756232,
+   "sig": "CN(C)c1cccc(C2=C[C@@H]3CC[C@H]2C3)c1",
+   "n_members": 8,
+   "members": [
+    "T06582/frag2",
+    "T06062/frag2",
+    "T07139/frag2",
+    "T07763/frag2",
+    "T06061/frag2",
+    "T07140/frag2",
+    "T07761/frag2",
+    "T07764/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -44.728728046928
+  },
+  {
+   "idx": 1,
+   "rep_job": "T06063",
+   "rep_frag": 2,
+   "rep_rxn": 1006063,
+   "e_label_eh": -637.633642773709,
+   "e_hf_eh": -633.774239021335,
+   "sig": "CN(C)c1cccc(C2=C[C@@H]3CC[C@H]2C3)c1",
+   "n_members": 1,
+   "members": [
+    "T06063/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -44.728706026684
+  },
+  {
+   "idx": 2,
+   "rep_job": "T06581",
+   "rep_frag": 2,
+   "rep_rxn": 1006581,
+   "e_label_eh": -637.633457029494,
+   "e_hf_eh": -633.774183967206,
+   "sig": "CN(C)c1cccc(C2=C[C@@H]3CC[C@H]2C3)c1",
+   "n_members": 5,
+   "members": [
+    "T06581/frag2",
+    "T06584/frag2",
+    "T08400/frag2",
+    "T07762/frag2",
+    "T06064/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -44.728679023612
+  }
+ ],
+ "conf_counts": {
+  "n_run": 312,
+  "n_xtb_ok": 312,
+  "graph": 1,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 308,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 311,
+   "graph": 1
+  },
+  "wall_s": 35.11431384086609,
+  "busy_s": 273.8690116405487
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.5589358806610107
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 300,
+  "after_prune_rmsd": 9,
+  "n_forms": 3,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 11.299770593643188
+ },
+ "dedupe": {
+  "n_examined": 308,
+  "n_dup_of_form": 308,
+  "n_dup_of_search": 0,
+  "n_chosen": 0,
+  "wall_s": 0.9661698341369629,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 0,
+ "n_dft_started": 0,
+ "n_dft_fail": 0,
+ "n_ok": 0,
+ "statuses": {},
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [],
+ "v_best": null,
+ "repro": null,
+ "core_h": {
+  "alloc": 0.10662448671129014,
+  "busy": 0.10242740650971731,
+  "by_stage": {
+   "conf": 0.10662448671129014,
+   "opt": 0.0,
+   "freq": 0.0,
+   "sp": 0.0
+  }
+ },
+ "finished": "2026-10-23 08:31:55"
+}

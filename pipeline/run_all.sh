@@ -1,0 +1,164 @@
+#!/bin/bash
+# pipeline/run_all.sh - build pipeline/model/data/*.csv from the raw D1 data (plain bash, no SLURM; run it on a compute node):
+#
+#   make_labels.py -> make_cr2.py -> make_tables.py
+#
+# Stops at the first failing stage with that stage's exit code and ends with "OVERALL: PASS|FAIL" (exit 2: bad setup,
+# 3: a stage wrote no record). Every stage skips finished work, so running it again resumes.
+#
+#   export PAIRGNN_RAW=/path/to/raw PAIRGNN_WORK=/path/to/work
+#   mkdir -p $PAIRGNN_WORK/tokens && tar -xzf upstream_data/tokens/tokens_01.tar.gz -C $PAIRGNN_WORK/tokens
+#   export PAIRGNN_TOKENS=$PAIRGNN_WORK/tokens
+#   export PY_LABELS=... PY_RDKIT=... [PY_PAIRGNN=...]
+#   bash pipeline/run_all.sh
+#
+# Required:
+#   PAIRGNN_RAW     d1_extra_04_ledger.tar.gz (+ .sha256) and d1_restore58_<YYYYMMDD>.tar (+ .sha256, .manifest.tsv)
+#   PAIRGNN_WORK    output folder (labels/, cr2/, tables/)
+#   PAIRGNN_TOKENS  folder of the <rxn_id>.npz unpacked from upstream_data/tokens/tokens_01.tar.gz  (tables, QC)
+#   PY_LABELS       python >= 3.9 with PyYAML, numpy, networkx                     (labels)
+#   PY_RDKIT        python with RDKit 2026.03.2, pandas, numpy, networkx, pyarrow  (cr2)
+# Optional:
+#   PY_PAIRGNN    python with numpy and pandas, for make_tables.py [default PY_RDKIT]
+#   LEDGER        ledger archive or unpacked folder [default $PAIRGNN_RAW/d1_extra_04_ledger.tar.gz]
+#   RESTORE58     restore bundle [default the single d1_restore58_*.tar in PAIRGNN_RAW]
+#   FORCE=1       rebuild every stage;  TABLES_CHECK=1  compare the tables with pipeline/model/data instead of writing
+# Fallbacks, used with a WARN only when the raw file is missing from PAIRGNN_RAW:
+#   LEDGER_DIR    unpacked ledger folder (bundles.tsv, harvested.tsv, summary/)
+#   RESTORE_DIR   folder holding the single d1_restore58_*.tar with its sidecars
+#   UBAI_JOBS     job folders <T>/ of the 58 restored rows (only when there is no restore bundle at all)
+set -uo pipefail
+unset CDPATH
+
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd) || exit 2
+WARNS=()
+warn() { echo "WARN  $1"; WARNS+=("$1"); }
+repeat_warns() { for w in ${WARNS[@]+"${WARNS[@]}"}; do echo "WARN  $w"; done; }
+fail() { local rc=$1; shift; echo "FAIL  $*"; repeat_warns; echo "OVERALL: FAIL  $(date -Is)"; exit "$rc"; }
+abspath() { case "$1" in /*) printf '%s\n' "$1" ;; *) printf '%s/%s\n' "$PWD" "$1" ;; esac; }
+
+echo "== pipeline build: $(hostname) $(date -Is) job ${SLURM_JOB_ID:-none}"
+echo "REPO=$REPO  HEAD $(git -C "$REPO" rev-parse --short HEAD 2>/dev/null || echo '?')"
+for v in PAIRGNN_RAW PAIRGNN_WORK PAIRGNN_TOKENS PY_LABELS PY_RDKIT; do
+  [ -n "${!v:-}" ] || fail 2 "set $v (see the header of pipeline/run_all.sh)"
+done
+case "$PAIRGNN_RAW" in */.unpack/*|*/.unpack) fail 2 "PAIRGNN_RAW=$PAIRGNN_RAW: .unpack/ holds 0-byte markers, not the raw data" ;; esac
+[ -d "$PAIRGNN_RAW" ] || fail 2 "PAIRGNN_RAW=$PAIRGNN_RAW is not a folder"
+compgen -G "$PAIRGNN_TOKENS/*.npz" > /dev/null \
+  || fail 2 "PAIRGNN_TOKENS=$PAIRGNN_TOKENS holds no <rxn_id>.npz: unpack upstream_data/tokens/tokens_01.tar.gz into \$PAIRGNN_WORK/tokens and set PAIRGNN_TOKENS to it"
+mkdir -p "$PAIRGNN_WORK" || fail 2 "cannot create PAIRGNN_WORK=$PAIRGNN_WORK"
+PAIRGNN_RAW=$(cd "$PAIRGNN_RAW" && pwd) && PAIRGNN_WORK=$(cd "$PAIRGNN_WORK" && pwd) \
+  && PAIRGNN_TOKENS=$(cd "$PAIRGNN_TOKENS" && pwd) || fail 2 "cannot resolve the folders"
+export PAIRGNN_RAW PAIRGNN_WORK PAIRGNN_TOKENS
+PY_PAIRGNN=${PY_PAIRGNN:-$PY_RDKIT}
+W=$PAIRGNN_WORK
+echo "PAIRGNN_RAW=$PAIRGNN_RAW  PAIRGNN_WORK=$W  PAIRGNN_TOKENS=$PAIRGNN_TOKENS"
+
+# explicit arguments only: the stages read these variables as defaults
+unset PYTHONPATH PYTHONHOME PYTHONSTARTUP D1_LEDGER \
+      CR2_LABELS CR2_STATUS CR2_OUT CR2_LEDGER CR2_RESTORE_TAR CR2_UBAI_JOBS
+export PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8 PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+# ---------------------------------------------------------------- 1 interpreters (checked before any long step)
+PYTHONNOUSERSITE=1 "$PY_LABELS" -c 'import sys, yaml, numpy, networkx; print("labels env: python", sys.version.split()[0], "| PyYAML", yaml.__version__, "| numpy", numpy.__version__, "| networkx", networkx.__version__); sys.exit(0 if sys.version_info >= (3, 9) else 5)' \
+  || fail 2 "environment: PY_LABELS=$PY_LABELS is not python >= 3.9 with PyYAML, numpy, networkx"
+"$PY_RDKIT" -c 'import sys, rdkit, pandas, numpy, networkx, pyarrow; print("rdkit env: python", sys.version.split()[0], "| rdkit", rdkit.__version__, "| pandas", pandas.__version__, "| numpy", numpy.__version__); sys.exit(0 if rdkit.__version__ == "2026.03.2" else 5)' \
+  || fail 2 "environment: PY_RDKIT=$PY_RDKIT must import rdkit 2026.03.2, pandas, numpy, networkx, pyarrow (another RDKit can change the molecule keys)"
+PYTHONNOUSERSITE=1 "$PY_PAIRGNN" -c 'import sys; sys.path.insert(0, sys.argv[1]); import numpy, pandas; from pairgnn import constants, channels; print("tables env: python", sys.version.split()[0], "| numpy", numpy.__version__, "| pandas", pandas.__version__)' "$REPO/pipeline/model" \
+  || fail 2 "environment: PY_PAIRGNN=$PY_PAIRGNN (default PY_RDKIT) cannot import numpy, pandas and pairgnn.constants / pairgnn.channels"
+
+# ---------------------------------------------------------------- 2 raw sources
+# Chosen once for all stages: cr2 checks that it reads the restore source make_labels.json records.
+LEDGER_TGZ=$PAIRGNN_RAW/d1_extra_04_ledger.tar.gz
+if [ -n "${LEDGER:-}" ]; then
+  [ -e "$LEDGER" ] || fail 2 "LEDGER=$LEDGER does not exist"
+  LEDGER_SRC=$(abspath "$LEDGER")
+elif [ -f "$LEDGER_TGZ" ]; then
+  LEDGER_SRC=$LEDGER_TGZ
+elif [ -n "${LEDGER_DIR:-}" ] && [ -f "$LEDGER_DIR/bundles.tsv" ] && [ -f "$LEDGER_DIR/harvested.tsv" ] && [ -d "$LEDGER_DIR/summary" ]; then
+  LEDGER_SRC=$(abspath "$LEDGER_DIR")
+  warn "ledger: no d1_extra_04_ledger.tar.gz in PAIRGNN_RAW, reading the folder LEDGER_DIR=$LEDGER_SRC"
+else
+  fail 2 "ledger: no $LEDGER_TGZ${LEDGER_DIR:+ and no ledger folder LEDGER_DIR=$LEDGER_DIR}: copy the archive into PAIRGNN_RAW or set LEDGER"
+fi
+L_LEDGER=(--ledger "$LEDGER_SRC")
+if [ -d "$LEDGER_SRC" ]; then
+  C_LEDGER=(--ledger "$LEDGER_SRC")
+elif [ "$LEDGER_SRC" = "$LEDGER_TGZ" ]; then
+  C_LEDGER=()                                    # make_cr2.py unpacks $PAIRGNN_RAW/d1_extra_04_ledger.tar.gz itself
+else
+  C_LEDGER=(--ledger "$W/labels/ledger")         # make_cr2.py --ledger takes a folder: the one make_labels.py
+fi                                               # extracts from this archive
+echo "ledger: $LEDGER_SRC"
+
+shopt -s nullglob
+r_raw=("$PAIRGNN_RAW"/d1_restore58_*.tar)
+r_dir=()
+[ -n "${RESTORE_DIR:-}" ] && r_dir=("$RESTORE_DIR"/d1_restore58_*.tar)
+shopt -u nullglob
+R_TAR="" R_JOBS=""
+if [ -n "${RESTORE58:-}" ]; then
+  [ -f "$RESTORE58" ] || fail 2 "RESTORE58=$RESTORE58 does not exist"
+  R_TAR=$(abspath "$RESTORE58")
+elif [ ${#r_raw[@]} -gt 1 ]; then
+  fail 2 "several restore bundles in PAIRGNN_RAW (${r_raw[*]}): set RESTORE58"
+elif [ ${#r_raw[@]} -eq 1 ]; then
+  R_TAR=${r_raw[0]}
+elif [ ${#r_dir[@]} -gt 1 ]; then
+  fail 2 "several restore bundles in RESTORE_DIR=$RESTORE_DIR (${r_dir[*]}): set RESTORE58"
+elif [ ${#r_dir[@]} -eq 1 ]; then
+  R_TAR=$(abspath "${r_dir[0]}")
+  warn "restore: no d1_restore58_*.tar in PAIRGNN_RAW, reading $R_TAR from RESTORE_DIR"
+elif [ -n "${UBAI_JOBS:-}" ] && [ -d "$UBAI_JOBS" ]; then
+  R_JOBS=$(abspath "$UBAI_JOBS")
+  warn "restore: no restore bundle in PAIRGNN_RAW${RESTORE_DIR:+ or RESTORE_DIR=$RESTORE_DIR}, copying the 58 rows from the job folders UBAI_JOBS=$R_JOBS"
+else
+  fail 2 "restore: no d1_restore58_*.tar in PAIRGNN_RAW${RESTORE_DIR:+ or RESTORE_DIR=$RESTORE_DIR}${UBAI_JOBS:+, and UBAI_JOBS=$UBAI_JOBS is not a folder}: copy the bundle with its .sha256 and .manifest.tsv into PAIRGNN_RAW or set RESTORE58"
+fi
+if [ -n "$R_TAR" ]; then
+  for s in sha256 manifest.tsv; do
+    [ -f "${R_TAR%.tar}.$s" ] || fail 2 "restore: ${R_TAR%.tar}.$s is missing (stage labels needs the .sha256 and the .manifest.tsv)"
+  done
+  echo "restore: $R_TAR"
+  L_RESTORE=(--restore "$R_TAR"); C_RESTORE=(--restore-tar "$R_TAR")
+else
+  echo "restore: job folders $R_JOBS"
+  L_RESTORE=(--ubai-jobs "$R_JOBS"); C_RESTORE=(--ubai-jobs "$R_JOBS")
+fi
+
+L_FORCE=() C_FORCE=()
+[ "${FORCE:-0}" = 1 ] && { L_FORCE=(--force); C_FORCE=(--force-q); }
+T_CHECK=()
+[ "${TABLES_CHECK:-0}" = 1 ] && T_CHECK=(--check)
+
+# ---------------------------------------------------------------- 3 the stages
+stage() {   # stage <name> <command...>: run one stage; the chain stops at the first failure
+  local name=$1; shift
+  echo; echo "== $name  $(date -Is)"; echo "   $*"
+  "$@"
+  local rc=$?
+  [ $rc -eq 0 ] || fail "$rc" "stage $name (exit $rc)"
+  echo "PASS  $name  $(date -Is)"
+}
+
+stage labels env PYTHONNOUSERSITE=1 PYTHONUTF8=1 "$PY_LABELS" "$REPO/pipeline/labels/make_labels.py" \
+      "${L_LEDGER[@]}" "${L_RESTORE[@]}" ${L_FORCE[@]+"${L_FORCE[@]}"}
+[ -s "$W/labels/make_labels.json" ] || fail 3 "make_labels.py exited 0 but wrote no $W/labels/make_labels.json"
+
+stage cr2 "$PY_RDKIT" "$REPO/pipeline/cr2/make_cr2.py" --labels "$W/labels/labels_d1.json" \
+      --status "$W/labels/d1_status.csv" --out "$W/cr2" \
+      ${C_LEDGER[@]+"${C_LEDGER[@]}"} "${C_RESTORE[@]}" ${C_FORCE[@]+"${C_FORCE[@]}"}
+[ -s "$W/cr2/MAKE_CR2.json" ] || fail 3 "make_cr2.py exited 0 but wrote no $W/cr2/MAKE_CR2.json"
+
+stage tables env PYTHONNOUSERSITE=1 PYTHONWARNINGS=ignore "$PY_PAIRGNN" "$REPO/pipeline/tables/make_tables.py" \
+      --labels "$W/cr2/labels_d1_cr2.json" --geometries "$W/labels/geometries" --tokens "$PAIRGNN_TOKENS" \
+      --out "$REPO/pipeline/model/data" ${T_CHECK[@]+"${T_CHECK[@]}"}
+[ "${TABLES_CHECK:-0}" = 1 ] || [ -s "$W/tables/MAKE_TABLES.json" ] \
+  || fail 3 "make_tables.py exited 0 but wrote no $W/tables/MAKE_TABLES.json"
+echo "== pipeline/model/data vs HEAD"
+git -C "$REPO" diff --stat -- pipeline/model/data 2>/dev/null || true
+
+repeat_warns
+echo "OVERALL: PASS$([ ${#WARNS[@]} -gt 0 ] && echo " (${#WARNS[@]} WARN: fallbacks used, see above)")  $(date -Is)"
+exit 0

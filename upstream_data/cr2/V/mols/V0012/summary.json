@@ -1,0 +1,144 @@
+{
+ "mid": "V0012",
+ "key": "dipolarophile:C#Cc1ccccc1OC",
+ "kind": "dipolarophile",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 18,
+ "n_rxn": 6,
+ "e_min_eh": -422.857751319823,
+ "n_forms": 4,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T09065",
+   "rep_frag": 2,
+   "rep_rxn": 1009065,
+   "e_label_eh": -422.857751319823,
+   "e_hf_eh": -420.392836848878,
+   "sig": "C#Cc1ccccc1OC",
+   "n_members": 3,
+   "members": [
+    "T09065/frag2",
+    "T09586/frag2",
+    "T09585/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -27.333836714606
+  },
+  {
+   "idx": 1,
+   "rep_job": "T10805",
+   "rep_frag": 2,
+   "rep_rxn": 1010805,
+   "e_label_eh": -422.8525184748,
+   "e_hf_eh": -420.38938516485,
+   "sig": "C#Cc1ccccc1OC",
+   "n_members": 1,
+   "members": [
+    "T10805/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -27.331056143024
+  },
+  {
+   "idx": 2,
+   "rep_job": "T10806",
+   "rep_frag": 2,
+   "rep_rxn": 1010806,
+   "e_label_eh": -422.850916529104,
+   "e_hf_eh": -420.38624987441,
+   "sig": "C#Cc1ccccc1OC",
+   "n_members": 1,
+   "members": [
+    "T10806/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -27.331060080829
+  },
+  {
+   "idx": 3,
+   "rep_job": "T09066",
+   "rep_frag": 2,
+   "rep_rxn": 1009066,
+   "e_label_eh": -422.849624379757,
+   "e_hf_eh": -420.383819270859,
+   "sig": "C#Cc1ccccc1OC",
+   "n_members": 1,
+   "members": [
+    "T09066/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -27.331065463553
+  }
+ ],
+ "conf_counts": {
+  "n_run": 313,
+  "n_xtb_ok": 313,
+  "graph": 0,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 309,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 313
+  },
+  "wall_s": 8.813859462738037,
+  "busy_s": 68.92687797546387
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.27556610107421875
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 299,
+  "after_prune_rmsd": 9,
+  "n_forms": 4,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 4.129287004470825
+ },
+ "dedupe": {
+  "n_examined": 309,
+  "n_dup_of_form": 309,
+  "n_dup_of_search": 0,
+  "n_chosen": 0,
+  "wall_s": 0.24180197715759277,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 0,
+ "n_dft_started": 0,
+ "n_dft_fail": 0,
+ "n_ok": 0,
+ "statuses": {},
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [],
+ "v_best": null,
+ "repro": null,
+ "core_h": {
+  "alloc": 0.029959484736124673,
+  "busy": 0.02893491744995117,
+  "by_stage": {
+   "conf": 0.029959484736124673,
+   "opt": 0.0,
+   "freq": 0.0,
+   "sp": 0.0
+  }
+ },
+ "finished": "2026-10-23 14:24:04"
+}

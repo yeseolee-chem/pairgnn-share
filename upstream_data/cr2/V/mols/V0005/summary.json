@@ -1,0 +1,104 @@
+{
+ "mid": "V0005",
+ "key": "dipolarophile:C#CN",
+ "kind": "dipolarophile",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 6,
+ "n_rxn": 7,
+ "e_min_eh": -132.673710591128,
+ "n_forms": 1,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T00352",
+   "rep_frag": 2,
+   "rep_rxn": 1000352,
+   "e_label_eh": -132.673710591128,
+   "e_hf_eh": -131.875124326617,
+   "sig": "C#CN",
+   "n_members": 7,
+   "members": [
+    "T00352/frag2",
+    "T00888/frag2",
+    "T02762/frag2",
+    "T00351/frag2",
+    "T02137/frag2",
+    "T01472/frag2",
+    "T02138/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -8.648222009919
+  }
+ ],
+ "conf_counts": {
+  "n_run": 302,
+  "n_xtb_ok": 302,
+  "graph": 2,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 299,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 300,
+   "graph": 2
+  },
+  "wall_s": 2.455442428588867,
+  "busy_s": 18.08244800567627
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.028096675872802734
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 299,
+  "after_prune_rmsd": 1,
+  "n_forms": 1,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 1.1077706813812256
+ },
+ "dedupe": {
+  "n_examined": 299,
+  "n_dup_of_form": 299,
+  "n_dup_of_search": 0,
+  "n_chosen": 0,
+  "wall_s": 0.12087798118591309,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 0,
+ "n_dft_started": 0,
+ "n_dft_fail": 0,
+ "n_ok": 0,
+ "statuses": {},
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [],
+ "v_best": null,
+ "repro": null,
+ "core_h": {
+  "alloc": 0.00826619201236301,
+  "busy": 0.007547051906585694,
+  "by_stage": {
+   "conf": 0.00826619201236301,
+   "opt": 0.0,
+   "freq": 0.0,
+   "sp": 0.0
+  }
+ },
+ "finished": "2026-10-23 14:39:49"
+}

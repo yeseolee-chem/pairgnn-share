@@ -1,0 +1,5 @@
+# The environment of every pairgnn job (pipeline/envs/pairgnn.txt): python 3.11.17
+torch==2.2.1+cu118        # --index-url https://download.pytorch.org/whl/cu118 ; the CPU build also runs the tests
+numpy==1.26.0
+pandas==2.1.1
+pyarrow                   # parquet files of the cross-validation predictions

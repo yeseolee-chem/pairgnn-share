@@ -1,0 +1,183 @@
+k,name,block
+1,dist_R_dip_ab,E73 distance
+2,dist_R_dip_bc,E73 distance
+3,dist_R_dip_ac,E73 distance
+4,dist_R_dph_ab,E73 distance
+5,dist_TS_dip_ab,E73 distance
+6,dist_TS_dip_bc,E73 distance
+7,dist_TS_dip_ac,E73 distance
+8,dist_TS_dph_ab,E73 distance
+9,dist_TS_form_ad,E73 distance
+10,dist_TS_form_be,E73 distance
+11,dist_TS_diag_ae,E73 distance
+12,mulliken_R_dip_0,E73 mulliken
+13,mulliken_R_dip_1,E73 mulliken
+14,mulliken_R_dip_2,E73 mulliken
+15,mulliken_R_dph_0,E73 mulliken
+16,mulliken_R_dph_1,E73 mulliken
+17,mulliken_TSdip_0,E73 mulliken
+18,mulliken_TSdip_1,E73 mulliken
+19,mulliken_TSdip_2,E73 mulliken
+20,mulliken_TSdph_0,E73 mulliken
+21,mulliken_TSdph_1,E73 mulliken
+22,mulliken_TS_0,E73 mulliken
+23,mulliken_TS_1,E73 mulliken
+24,mulliken_TS_2,E73 mulliken
+25,mulliken_TS_3,E73 mulliken
+26,mulliken_TS_4,E73 mulliken
+27,wbo_valence_R_dip_0,E73 wiberg
+28,wbo_valence_R_dip_1,E73 wiberg
+29,wbo_valence_R_dip_2,E73 wiberg
+30,wbo_valence_R_dph_0,E73 wiberg
+31,wbo_valence_R_dph_1,E73 wiberg
+32,wbo_valence_TSdip_0,E73 wiberg
+33,wbo_valence_TSdip_1,E73 wiberg
+34,wbo_valence_TSdip_2,E73 wiberg
+35,wbo_valence_TSdph_0,E73 wiberg
+36,wbo_valence_TSdph_1,E73 wiberg
+37,wbo_valence_TS_0,E73 wiberg
+38,wbo_valence_TS_1,E73 wiberg
+39,wbo_valence_TS_2,E73 wiberg
+40,wbo_valence_TS_3,E73 wiberg
+41,wbo_valence_TS_4,E73 wiberg
+42,xtb_e_barrier_kcal,E73 energy
+43,xtb_dist_dipole_kcal,E73 energy
+44,xtb_dist_dipolarophile_kcal,E73 energy
+45,xtb_sum_distortion_kcal,E73 energy
+46,xtb_interaction_kcal,E73 energy
+47,b_strain_1,E73 channel
+48,b_strain_2,E73 channel
+49,b_elst,E73 channel
+50,b_pauli,E73 channel
+51,b_oi,E73 channel
+52,b_disp,E73 channel
+53,b_cpcm,E73 channel
+54,b_cds,E73 channel
+55,b_elst_scc,E73 aux
+56,b_disp_d4,E73 aux
+57,b_axc,E73 aux
+58,b_ct,E73 aux
+59,gap_ts,E73 aux
+60,gap_dip,E73 aux
+61,gap_dph,E73 aux
+62,mu_ts,E73 aux
+63,mu_dip,E73 aux
+64,mu_dph,E73 aux
+65,dmu_complexation,E73 aux
+66,is_charged,E73 aux
+67,dsasa_H,E73 aux
+68,dsasa_C,E73 aux
+69,dsasa_N,E73 aux
+70,dsasa_O,E73 aux
+71,dsasa_F,E73 aux
+72,dsasa_Cl,E73 aux
+73,dsasa_Br,E73 aux
+74,mo_pauli_S2_occ,B1 orbital overlap
+75,mo_pauli_S2_front,B1 orbital overlap
+76,mo_oi_AB,B1 orbital overlap
+77,mo_oi_BA,B1 orbital overlap
+78,mo_oi_tot,B1 orbital overlap
+79,mo_S_HA_LB,B1 orbital overlap
+80,mo_S_HB_LA,B1 orbital overlap
+81,mo_dE_HA_LB,B1 orbital overlap
+82,mo_dE_HB_LA,B1 orbital overlap
+83,mo_S2dE_HA_LB,B1 orbital overlap
+84,mo_S2dE_HB_LA,B1 orbital overlap
+85,mo_S2dE_win_AB,B1 orbital overlap
+86,mo_S2dE_win_BA,B1 orbital overlap
+87,eps_H_dA,B1 orbital overlap
+88,eps_L_dA,B1 orbital overlap
+89,eps_H_dB,B1 orbital overlap
+90,eps_L_dB,B1 orbital overlap
+91,eps_H_rA,B1 orbital overlap
+92,eps_L_rA,B1 orbital overlap
+93,eps_H_rB,B1 orbital overlap
+94,eps_L_rB,B1 orbital overlap
+95,bm_hh_025,B2 contact geometry
+96,bm_hh_035,B2 contact geometry
+97,bm_hh_050,B2 contact geometry
+98,bm_hH_025,B2 contact geometry
+99,bm_hH_035,B2 contact geometry
+100,bm_hH_050,B2 contact geometry
+101,bm_HH_025,B2 contact geometry
+102,bm_HH_035,B2 contact geometry
+103,bm_HH_050,B2 contact geometry
+104,vdw_pen_sum,B2 contact geometry
+105,vdw_n_075,B2 contact geometry
+106,vdw_n_085,B2 contact geometry
+107,vdw_n_100,B2 contact geometry
+108,dmin_nf_1,B2 contact geometry
+109,dmin_nf_2,B2 contact geometry
+110,rdf_hh_240,B2 contact geometry
+111,rdf_hh_260,B2 contact geometry
+112,rdf_hh_280,B2 contact geometry
+113,rdf_hh_300,B2 contact geometry
+114,rdf_hh_320,B2 contact geometry
+115,rdf_hh_340,B2 contact geometry
+116,rdf_hh_360,B2 contact geometry
+117,rdf_hh_380,B2 contact geometry
+118,mp_E_qmu,B3 multipole
+119,mp_E_mumu,B3 multipole
+120,mp_E_qTheta,B3 multipole
+121,pen_damp_10,B3 multipole
+122,pen_damp_20,B3 multipole
+123,pen_ovl_10,B3 multipole
+124,pen_ovl_20,B3 multipole
+125,mu_dA,B4 reactivity
+126,eta_dA,B4 reactivity
+127,omega_dA,B4 reactivity
+128,mu_dB,B4 reactivity
+129,eta_dB,B4 reactivity
+130,omega_dB,B4 reactivity
+131,mu_rA,B4 reactivity
+132,eta_rA,B4 reactivity
+133,omega_rA,B4 reactivity
+134,mu_rB,B4 reactivity
+135,eta_rB,B4 reactivity
+136,omega_rB,B4 reactivity
+137,dN_rel,B4 reactivity
+138,dN_dist,B4 reactivity
+139,fk_p_dip_a,B4 reactivity
+140,fk_m_dip_a,B4 reactivity
+141,fk_0_dip_a,B4 reactivity
+142,fk_p_dip_mid,B4 reactivity
+143,fk_m_dip_mid,B4 reactivity
+144,fk_0_dip_mid,B4 reactivity
+145,fk_p_dip_b,B4 reactivity
+146,fk_m_dip_b,B4 reactivity
+147,fk_0_dip_b,B4 reactivity
+148,fk_p_dph_a,B4 reactivity
+149,fk_m_dph_a,B4 reactivity
+150,fk_0_dph_a,B4 reactivity
+151,fk_p_dph_b,B4 reactivity
+152,fk_m_dph_b,B4 reactivity
+153,fk_0_dph_b,B4 reactivity
+154,alpha_dip_a,B4 reactivity
+155,alpha_dip_mid,B4 reactivity
+156,alpha_dip_b,B4 reactivity
+157,alpha_dph_a,B4 reactivity
+158,alpha_dph_b,B4 reactivity
+159,alpha_mol_dA,B4 reactivity
+160,alpha_mol_dB,B4 reactivity
+161,alpha_mol_rA,B4 reactivity
+162,alpha_mol_rB,B4 reactivity
+163,gedt,B4 reactivity
+164,scan_slope_Eint,B5 distance scan
+165,scan_curv_Eint,B5 distance scan
+166,scan_m10_Eint,B5 distance scan
+167,scan_p10_Eint,B5 distance scan
+168,scan_slope_pauli,B5 distance scan
+169,scan_curv_pauli,B5 distance scan
+170,scan_m10_pauli,B5 distance scan
+171,scan_p10_pauli,B5 distance scan
+172,scan_slope_oi,B5 distance scan
+173,scan_curv_oi,B5 distance scan
+174,scan_m10_oi,B5 distance scan
+175,scan_p10_oi,B5 distance scan
+176,scan_slope_elst,B5 distance scan
+177,scan_curv_elst,B5 distance scan
+178,scan_m10_elst,B5 distance scan
+179,scan_p10_elst,B5 distance scan
+180,nu_imag,B6 TS vibration
+181,mode_share,B6 TS vibration
+182,mode_async,B6 TS vibration

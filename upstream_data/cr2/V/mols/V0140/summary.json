@@ -1,0 +1,182 @@
+{
+ "mid": "V0140",
+ "key": "dipole:N#[N+][N-]c1ccccc1O",
+ "kind": "dipole",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 15,
+ "n_rxn": 14,
+ "e_min_eh": -471.023749975218,
+ "n_forms": 2,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T09350",
+   "rep_frag": 1,
+   "rep_rxn": 1009350,
+   "e_label_eh": -471.023749975218,
+   "e_hf_eh": -468.36505159843,
+   "sig": "N#[N+][N-]c1ccccc1O",
+   "n_members": 2,
+   "members": [
+    "T09350/frag1",
+    "T09250/frag1"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -28.188609756525
+  },
+  {
+   "idx": 1,
+   "rep_job": "T09404",
+   "rep_frag": 1,
+   "rep_rxn": 1009404,
+   "e_label_eh": -471.022185185565,
+   "e_hf_eh": -468.362584132753,
+   "sig": "N#[N+][N-]c1ccccc1O",
+   "n_members": 12,
+   "members": [
+    "T09404/frag1",
+    "T09524/frag1",
+    "T09324/frag1",
+    "T09523/frag1",
+    "T09323/frag1",
+    "T09403/frag1",
+    "T09610/frag1",
+    "T09704/frag1",
+    "T09630/frag1",
+    "T09703/frag1",
+    "T09370/frag1",
+    "T09550/frag1"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -28.191932344764
+  }
+ ],
+ "conf_counts": {
+  "n_run": 314,
+  "n_xtb_ok": 314,
+  "graph": 0,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 312,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 314
+  },
+  "wall_s": 8.47414255142212,
+  "busy_s": 66.01169729232788
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.05407595634460449
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 300,
+  "after_prune_rmsd": 12,
+  "n_forms": 2,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 2.8633346557617188
+ },
+ "dedupe": {
+  "n_examined": 312,
+  "n_dup_of_form": 284,
+  "n_dup_of_search": 27,
+  "n_chosen": 1,
+  "wall_s": 0.22207045555114746,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 1,
+ "n_dft_started": 1,
+ "n_dft_fail": 0,
+ "n_ok": 1,
+ "statuses": {
+  "ok": 1
+ },
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [
+  {
+   "cid": "c0",
+   "tag": "etkdg",
+   "idx": 294,
+   "e_xtb_eh": -28.18331833008,
+   "start_xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0140/chosen/c0.xyz",
+   "status": "ok",
+   "steps": {
+    "opt1": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 212.42530369758606,
+     "ncpu": 8,
+     "e_opt_eh": -470.488087512005,
+     "n_cycles": 29,
+     "orca_s": 212.39,
+     "host": "n116.hpc",
+     "xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0140/c0/opt1.xyz"
+    },
+    "freq1": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 36.9623646736145,
+     "ncpu": 8,
+     "orca_s": 36.922,
+     "host": "n116.hpc",
+     "n_neg": 0,
+     "neg_cm": [],
+     "n_below_tol": 0,
+     "imag_tol_cm": -50.0,
+     "lowest_real_cm": 45.17077507904989,
+     "g_minus_eel_eh": 0.07497178
+    },
+    "check": {
+     "status": "ok"
+    }
+   },
+   "n_neg_first": 0,
+   "displaced": false,
+   "final_xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0140/c0/final.xyz",
+   "e_label_eh": -471.017229909674,
+   "e_hf_eh": -468.358755300496,
+   "sp_label_status": "ok",
+   "sp_hf_status": "ok",
+   "inp_label": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0140/c0/sp_label.inp",
+   "inp_hf": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0140/c0/sp_hf.inp"
+  }
+ ],
+ "v_best": {
+  "cid": "c0",
+  "e_label_eh": -471.017229909674,
+  "e_hf_eh": -468.358755300496,
+  "xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0140/c0/final.xyz",
+  "inp_label": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0140/c0/sp_label.inp",
+  "inp_hf": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0140/c0/sp_hf.inp",
+  "lowering_kcal": -4.091402900378286
+ },
+ "repro": null,
+ "core_h": {
+  "alloc": 0.7456012174818251,
+  "busy": 0.6061677261193593,
+  "by_stage": {
+   "conf": 0.025847596062554254,
+   "opt": 0.4720562304390801,
+   "freq": 0.08213858816358778,
+   "sp": 0.16555880281660293
+  }
+ },
+ "finished": "2026-10-23 15:38:50"
+}

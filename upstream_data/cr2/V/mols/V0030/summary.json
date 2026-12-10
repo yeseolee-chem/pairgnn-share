@@ -1,0 +1,117 @@
+{
+ "mid": "V0030",
+ "key": "dipolarophile:C=Cc1ccc([Si](C)(C)C)cc1",
+ "kind": "dipolarophile",
+ "groups": [
+  "c"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 28,
+ "n_rxn": 7,
+ "e_min_eh": -718.215293637557,
+ "n_forms": 2,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T03012",
+   "rep_frag": 2,
+   "rep_rxn": 1003012,
+   "e_label_eh": -718.215293637557,
+   "e_hf_eh": -715.007675445505,
+   "sig": "C=Cc1ccc([Si](C)(C)C)cc1",
+   "n_members": 6,
+   "members": [
+    "T03012/frag2",
+    "T03532/frag2",
+    "T04034/frag2",
+    "T04631/frag2",
+    "T04632/frag2",
+    "T03011/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -33.37933966873
+  },
+  {
+   "idx": 1,
+   "rep_job": "T03531",
+   "rep_frag": 2,
+   "rep_rxn": 1003531,
+   "e_label_eh": -718.215140636728,
+   "e_hf_eh": -715.007442237101,
+   "sig": "C=Cc1ccc([Si](C)(C)C)cc1",
+   "n_members": 1,
+   "members": [
+    "T03531/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -33.37919778276
+  }
+ ],
+ "conf_counts": {
+  "n_run": 306,
+  "n_xtb_ok": 306,
+  "graph": 0,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 304,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 306
+  },
+  "wall_s": 17.768115043640137,
+  "busy_s": 139.11321878433228
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.1294858455657959
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 300,
+  "after_prune_rmsd": 4,
+  "n_forms": 2,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 6.588349103927612
+ },
+ "dedupe": {
+  "n_examined": 304,
+  "n_dup_of_form": 304,
+  "n_dup_of_search": 0,
+  "n_chosen": 0,
+  "wall_s": 1.1298627853393555,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 0,
+ "n_dft_started": 0,
+ "n_dft_fail": 0,
+ "n_ok": 0,
+ "statuses": {},
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [],
+ "v_best": null,
+ "repro": null,
+ "core_h": {
+  "alloc": 0.056990110609266495,
+  "busy": 0.05357108288341098,
+  "by_stage": {
+   "conf": 0.056990110609266495,
+   "opt": 0.0,
+   "freq": 0.0,
+   "sp": 0.0
+  }
+ },
+ "finished": "2026-10-23 14:29:42"
+}

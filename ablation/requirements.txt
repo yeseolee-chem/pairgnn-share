@@ -1,0 +1,7 @@
+# Python 3.11; matplotlib only for make_figure.py
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.2.1+cu118
+numpy==1.26.0
+pandas==2.1.1
+pyarrow==17.0.0
+matplotlib

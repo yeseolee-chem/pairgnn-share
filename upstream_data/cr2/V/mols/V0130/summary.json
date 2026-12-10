@@ -1,0 +1,110 @@
+{
+ "mid": "V0130",
+ "key": "dipole:COC(=O)c1ccc(C#[N+][O-])cc1",
+ "kind": "dipole",
+ "groups": [
+  "c"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 20,
+ "n_rxn": 14,
+ "e_min_eh": -627.469370768535,
+ "n_forms": 1,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T03263",
+   "rep_frag": 1,
+   "rep_rxn": 1003263,
+   "e_label_eh": -627.469370768535,
+   "e_hf_eh": -623.998199173936,
+   "sig": "COC(=O)c1ccc(C#[N+][O-])cc1",
+   "n_members": 14,
+   "members": [
+    "T03263/frag1",
+    "T03229/frag1",
+    "T03409/frag1",
+    "T03230/frag1",
+    "T03410/frag1",
+    "T03110/frag1",
+    "T03343/frag1",
+    "T03029/frag1",
+    "T02963/frag1",
+    "T03109/frag1",
+    "T03030/frag1",
+    "T03323/frag1",
+    "T03083/frag1",
+    "T03063/frag1"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -37.89788778265
+  }
+ ],
+ "conf_counts": {
+  "n_run": 307,
+  "n_xtb_ok": 307,
+  "graph": 0,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 306,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 307
+  },
+  "wall_s": 9.05772852897644,
+  "busy_s": 70.75717568397522
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.22965526580810547
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 299,
+  "after_prune_rmsd": 6,
+  "n_forms": 1,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 4.506300449371338
+ },
+ "dedupe": {
+  "n_examined": 306,
+  "n_dup_of_form": 306,
+  "n_dup_of_search": 0,
+  "n_chosen": 0,
+  "wall_s": 0.3066103458404541,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 0,
+ "n_dft_started": 0,
+ "n_dft_fail": 0,
+ "n_ok": 0,
+ "statuses": {},
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [],
+ "v_best": null,
+ "repro": null,
+ "core_h": {
+  "alloc": 0.031384314431084526,
+  "busy": 0.030179117057058547,
+  "by_stage": {
+   "conf": 0.031384314431084526,
+   "opt": 0.0,
+   "freq": 0.0,
+   "sp": 0.0
+  }
+ },
+ "finished": "2026-10-23 14:17:49"
+}

@@ -1,0 +1,25 @@
+arm,change,target,mae_base,mae_arm,r_pct,r_lo_pct,r_hi_pct,p_holm,verdict
+1,atom graph removed: global features only,strain,0.9378,1.044,11.32,7.211,15.62,0.003998,base better
+1,atom graph removed: global features only,inter,0.8632,0.9174,6.283,3.937,8.561,0.003998,base better
+1,atom graph removed: global features only,solv,0.7039,0.7413,5.311,2.505,8.655,0.003998,base better
+1,atom graph removed: global features only,barrier,0.9106,1.014,11.37,7.605,15.56,0.003998,base better
+2,message passing removed (L = 0),strain,0.9378,1.002,6.822,3.667,9.643,0.003998,base better
+2,message passing removed (L = 0),inter,0.8632,0.8841,2.424,0.5007,3.859,0.01899,base better
+2,message passing removed (L = 0),solv,0.7039,0.7243,2.9,0.9028,4.966,0.009995,base better
+2,message passing removed (L = 0),barrier,0.9106,0.9762,7.206,4.141,9.94,0.003998,base better
+3,global features removed,strain,0.9378,1.001,6.772,3.339,10.42,0.003998,base better
+3,global features removed,inter,0.8632,0.9368,8.535,5.712,11.69,0.003998,base better
+3,global features removed,solv,0.7039,0.7623,8.29,5.529,11.64,0.003998,base better
+3,global features removed,barrier,0.9106,0.9616,5.6,1.923,9.262,0.003998,base better
+4,antisymmetric form removed: Psi(r_i || r_j),strain,0.9378,0.9734,3.805,1.927,5.642,0.003998,base better
+4,antisymmetric form removed: Psi(r_i || r_j),inter,0.8632,0.8795,1.888,0.4372,3.367,0.01099,base better
+4,antisymmetric form removed: Psi(r_i || r_j),solv,0.7039,0.7235,2.779,1.444,4.582,0.003998,base better
+4,antisymmetric form removed: Psi(r_i || r_j),barrier,0.9106,0.9528,4.636,3.081,6.009,0.003998,base better
+5,difference of per-reaction scores: psi(r_i) - psi(r_j),strain,0.9378,1.04,10.9,7.998,13.82,0.003998,base better
+5,difference of per-reaction scores: psi(r_i) - psi(r_j),inter,0.8632,0.9026,4.564,2.436,6.654,0.003998,base better
+5,difference of per-reaction scores: psi(r_i) - psi(r_j),solv,0.7039,0.7236,2.803,0.1424,5.602,0.04098,base better
+5,difference of per-reaction scores: psi(r_i) - psi(r_j),barrier,0.9106,1.001,9.957,7.43,12.53,0.003998,base better
+6,barrier term removed from the loss,strain,0.9378,0.9515,1.466,0.0299,2.945,0.1409,no difference
+6,barrier term removed from the loss,inter,0.8632,0.8642,0.1212,-0.8014,1.293,1,no difference
+6,barrier term removed from the loss,solv,0.7039,0.7034,-0.07504,-1.109,1.203,1,no difference
+6,barrier term removed from the loss,barrier,0.9106,0.9437,3.637,2.02,5.155,0.003998,base better

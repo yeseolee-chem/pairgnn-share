@@ -1,0 +1,183 @@
+{
+ "mid": "V0134",
+ "key": "dipole:N#Cc1ccccc1[N-][N+]#N",
+ "kind": "dipole",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 15,
+ "n_rxn": 14,
+ "e_min_eh": -488.03117207274,
+ "n_forms": 2,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T09388",
+   "rep_frag": 1,
+   "rep_rxn": 1009388,
+   "e_label_eh": -488.03117207274,
+   "e_hf_eh": -485.250927047543,
+   "sig": "N#Cc1ccccc1[N-][N+]#N",
+   "n_members": 9,
+   "members": [
+    "T09388/frag1",
+    "T09362/frag1",
+    "T09688/frag1",
+    "T09387/frag1",
+    "T09308/frag1",
+    "T09542/frag1",
+    "T09508/frag1",
+    "T09342/frag1",
+    "T09242/frag1"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -28.637312893513
+  },
+  {
+   "idx": 1,
+   "rep_job": "T09622",
+   "rep_frag": 1,
+   "rep_rxn": 1009622,
+   "e_label_eh": -488.026866377545,
+   "e_hf_eh": -485.244456236142,
+   "sig": "N#Cc1ccccc1[N-][N+]#N",
+   "n_members": 5,
+   "members": [
+    "T09622/frag1",
+    "T09687/frag1",
+    "T09507/frag1",
+    "T09307/frag1",
+    "T09602/frag1"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -28.636996282672
+  }
+ ],
+ "conf_counts": {
+  "n_run": 340,
+  "n_xtb_ok": 340,
+  "graph": 1,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 337,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 339,
+   "graph": 1
+  },
+  "wall_s": 10.479103088378906,
+  "busy_s": 82.00990438461304
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.10923075675964355
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 298,
+  "after_prune_rmsd": 38,
+  "n_forms": 2,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 4.163771629333496
+ },
+ "dedupe": {
+  "n_examined": 337,
+  "n_dup_of_form": 335,
+  "n_dup_of_search": 1,
+  "n_chosen": 1,
+  "wall_s": 0.2753562927246094,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 1,
+ "n_dft_started": 1,
+ "n_dft_fail": 0,
+ "n_ok": 1,
+ "statuses": {
+  "ok": 1
+ },
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [
+  {
+   "cid": "c0",
+   "tag": "rr",
+   "idx": 49,
+   "e_xtb_eh": -28.494446489329,
+   "start_xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0134/chosen/c0.xyz",
+   "status": "ok",
+   "steps": {
+    "opt1": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 136.08750319480896,
+     "ncpu": 8,
+     "e_opt_eh": -487.326232765736,
+     "n_cycles": 13,
+     "orca_s": 136.055,
+     "host": "n107.hpc",
+     "xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0134/c0/opt1.xyz"
+    },
+    "freq1": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 43.880393505096436,
+     "ncpu": 8,
+     "orca_s": 43.853,
+     "host": "n107.hpc",
+     "n_neg": 0,
+     "neg_cm": [],
+     "n_below_tol": 0,
+     "imag_tol_cm": -50.0,
+     "lowest_real_cm": 50.57300098920963,
+     "g_minus_eel_eh": 0.06428196
+    },
+    "check": {
+     "status": "ok"
+    }
+   },
+   "n_neg_first": 0,
+   "displaced": false,
+   "final_xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0134/c0/final.xyz",
+   "e_label_eh": -487.872521719704,
+   "e_hf_eh": -485.071094117347,
+   "sp_label_status": "ok",
+   "sp_hf_status": "ok",
+   "inp_label": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0134/c0/sp_label.inp",
+   "inp_hf": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0134/c0/sp_hf.inp"
+  }
+ ],
+ "v_best": {
+  "cid": "c0",
+  "e_label_eh": -487.872521719704,
+  "e_hf_eh": -485.071094117347,
+  "xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0134/c0/final.xyz",
+  "inp_label": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0134/c0/sp_label.inp",
+  "inp_hf": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0134/c0/sp_hf.inp",
+  "lowering_kcal": -99.55459959352443
+ },
+ "repro": null,
+ "core_h": {
+  "alloc": 0.6489130968517728,
+  "busy": 0.46722480879889594,
+  "by_stage": {
+   "conf": 0.033438122537400986,
+   "opt": 0.30241667376624215,
+   "freq": 0.09751198556688097,
+   "sp": 0.21554631498124865
+  }
+ },
+ "finished": "2026-10-23 14:31:58"
+}
