@@ -1,0 +1,300 @@
+{
+ "stage": "pipeline/figures make_figure",
+ "note": "our model: /gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv (evaluate.py set all); baseline: /gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/baseline/eval",
+ "written": "2026-12-18 13:20:44",
+ "slurm_job": "1151906",
+ "wall_s": 28.3,
+ "n_all": 275303,
+ "chosen": {
+  "0": {
+   "cell": {
+    "n_layers": 4,
+    "width": 128
+   },
+   "best_epoch": 97
+  },
+  "1": {
+   "cell": {
+    "n_layers": 6,
+    "width": 64
+   },
+   "best_epoch": 124
+  },
+  "2": {
+   "cell": {
+    "n_layers": 6,
+    "width": 64
+   },
+   "best_epoch": 75
+  },
+  "3": {
+   "cell": {
+    "n_layers": 4,
+    "width": 64
+   },
+   "best_epoch": 88
+  },
+  "4": {
+   "cell": {
+    "n_layers": 4,
+    "width": 64
+   },
+   "best_epoch": 141
+  }
+ },
+ "font": "DejaVu Sans",
+ "font_size": 9.0,
+ "figsize": [
+  7.0,
+  3.6
+ ],
+ "transparent": true,
+ "inputs": {
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold0.parquet": "e8059166c3a90911158dfe5ba8e07a94fe5907312f9b56a658bfc9d492396450",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold1.parquet": "bb6f8115a478d815dae3369508c08afcaf73ec8631fa602a44cc6eaa2eded145",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold2.parquet": "6ce820be3dd7c2d659ec8ef75590199a85bd435b248c9e669968e41f031ccbc3",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold3.parquet": "bf35d0132f5ed73c72605360d346ff2f2131e68a71bc32d85d351726f599423c",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold4.parquet": "3a3a63016c90a87df87ebfcd899e04763b653724944de21b6b9fa329c97eca21",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold0.json": "7df1b8d6aaa116df0294bc8c42dcf5f0a1a10769b298256189a4e237b52f1ae4",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold1.json": "38ed7edda3a0ffab85f8a03c82919e498b8c8dd69a4433b36cc0411840f51334",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold2.json": "25669267ca55ec1d0bc52816a7adbaebe8d31b029e03010113391fbc6a11a2a0",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold3.json": "0d343547de2ea12da487d5a21fa313d7878fbc8379ab99a37687f608098adc0f",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/fold4.json": "154db6d7030a2eb85428b1afc6f1981f9aedad39ce291fe953f78a894134b44a",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/metrics.csv": "ac66c29063fa50d2713cdfc1f6d5ef2744be7f45c592f6f0243ad2d3ffd086c0",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/verify/pipeline/model/data/reactions.csv": "add6f7c82dd4a8f6a77aca9436088e644d90e5679170176cda7e3e55909cac3b",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/verify/pipeline/model/scripts/evaluate.py": "4df24382dd481245c8a1e06476af4107405128db6558715ee6824c4c3fb271a4",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/baseline/eval/metrics.csv": "bb380272483ae4f44e103d3ea75942dbc7c27dd7b7145e2f4ffb22fbb14b8089",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/baseline/eval/eval_report.json": "2f1f951a9a22cbd8a875cd5b47b9ea5378d541a0896437e99315ddb99c8ba327"
+ },
+ "versions": {
+  "python": "3.10.14",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "pyarrow": "24.0.0",
+  "matplotlib": "3.10.8"
+ },
+ "outputs": {
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/figures/figure.png": "06ed68629eccc3b5228cedb969b97b523e20de45e5a751b9063a695027d27430",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/figures/figure.pdf": "013b08ae374809260b0302da694705db025af8563da0d0a6ed43ed60d602e41d",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/figures/figure.csv": "26e95b21036b116a56667d0868d57b657e0352d9c8dc68ed93bc2c6ae3f29782",
+  "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/figures/figure_points.parquet": "9684f8132cd45804c72b24c1d2c62a1cd6c3e3e467eba99dc49dd993e36d4389"
+ },
+ "plotted": [
+  {
+   "panel": "a",
+   "key": "ours",
+   "model": "Our model",
+   "set": "all",
+   "target": "strain",
+   "label": "Strain",
+   "n": 275303,
+   "mae": 0.9416988104052693,
+   "mae_lo": 0.8412409907387535,
+   "mae_hi": 1.0415397310889085,
+   "mae_zero": 2.0431696534120434,
+   "r": NaN,
+   "axis_lo": NaN,
+   "axis_hi": NaN,
+   "density_max": NaN,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/metrics.csv"
+  },
+  {
+   "panel": "a",
+   "key": "ours",
+   "model": "Our model",
+   "set": "all",
+   "target": "inter",
+   "label": "Interaction",
+   "n": 275303,
+   "mae": 0.8635361006223543,
+   "mae_lo": 0.7646232243002733,
+   "mae_hi": 0.9631296792113361,
+   "mae_zero": 1.4802680191674942,
+   "r": NaN,
+   "axis_lo": NaN,
+   "axis_hi": NaN,
+   "density_max": NaN,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/metrics.csv"
+  },
+  {
+   "panel": "a",
+   "key": "ours",
+   "model": "Our model",
+   "set": "all",
+   "target": "solv",
+   "label": "Solvation",
+   "n": 275303,
+   "mae": 0.711196615808571,
+   "mae_lo": 0.6186681600875253,
+   "mae_hi": 0.7950582851389943,
+   "mae_zero": 1.0796102953752287,
+   "r": NaN,
+   "axis_lo": NaN,
+   "axis_hi": NaN,
+   "density_max": NaN,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/metrics.csv"
+  },
+  {
+   "panel": "a",
+   "key": "ours",
+   "model": "Our model",
+   "set": "all",
+   "target": "barrier",
+   "label": "Barrier",
+   "n": 275303,
+   "mae": 0.9035359722908387,
+   "mae_lo": 0.7932619653110395,
+   "mae_hi": 1.0105707090426048,
+   "mae_zero": 1.9507542013647885,
+   "r": NaN,
+   "axis_lo": NaN,
+   "axis_hi": NaN,
+   "density_max": NaN,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv/metrics.csv"
+  },
+  {
+   "panel": "a",
+   "key": "baseline",
+   "model": "Baseline model",
+   "set": "all",
+   "target": "strain",
+   "label": "Strain",
+   "n": 275303,
+   "mae": 1.175196747201194,
+   "mae_lo": 1.0784902924890996,
+   "mae_hi": 1.2743189066789824,
+   "mae_zero": 2.0431696534120434,
+   "r": NaN,
+   "axis_lo": NaN,
+   "axis_hi": NaN,
+   "density_max": NaN,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/baseline/eval/metrics.csv"
+  },
+  {
+   "panel": "a",
+   "key": "baseline",
+   "model": "Baseline model",
+   "set": "all",
+   "target": "inter",
+   "label": "Interaction",
+   "n": 275303,
+   "mae": 1.0646888537976609,
+   "mae_lo": 0.9689535861928443,
+   "mae_hi": 1.1580476657805845,
+   "mae_zero": 1.4802680191674942,
+   "r": NaN,
+   "axis_lo": NaN,
+   "axis_hi": NaN,
+   "density_max": NaN,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/baseline/eval/metrics.csv"
+  },
+  {
+   "panel": "a",
+   "key": "baseline",
+   "model": "Baseline model",
+   "set": "all",
+   "target": "solv",
+   "label": "Solvation",
+   "n": 275303,
+   "mae": 0.9058565075242387,
+   "mae_lo": 0.8088094300293532,
+   "mae_hi": 0.9982590074778627,
+   "mae_zero": 1.0796102953752287,
+   "r": NaN,
+   "axis_lo": NaN,
+   "axis_hi": NaN,
+   "density_max": NaN,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/baseline/eval/metrics.csv"
+  },
+  {
+   "panel": "a",
+   "key": "baseline",
+   "model": "Baseline model",
+   "set": "all",
+   "target": "barrier",
+   "label": "Barrier",
+   "n": 275303,
+   "mae": 1.15440953205613,
+   "mae_lo": 1.0457853154088559,
+   "mae_hi": 1.2642956789942659,
+   "mae_zero": 1.9507542013647885,
+   "r": NaN,
+   "axis_lo": NaN,
+   "axis_hi": NaN,
+   "density_max": NaN,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/vwork/work/baseline/eval/metrics.csv"
+  },
+  {
+   "panel": "b",
+   "key": "ours",
+   "model": "Our model",
+   "set": "all",
+   "target": "strain",
+   "label": "Strain",
+   "n": 275303,
+   "mae": 0.9416988104052693,
+   "mae_lo": NaN,
+   "mae_hi": NaN,
+   "mae_zero": NaN,
+   "r": 0.8823825858530916,
+   "axis_lo": -28.73793472554477,
+   "axis_hi": 23.233847540524494,
+   "density_max": 40122.0,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv"
+  },
+  {
+   "panel": "b",
+   "key": "ours",
+   "model": "Our model",
+   "set": "all",
+   "target": "inter",
+   "label": "Interaction",
+   "n": 275303,
+   "mae": 0.8635361006223543,
+   "mae_lo": NaN,
+   "mae_hi": NaN,
+   "mae_zero": NaN,
+   "r": 0.7529059110727643,
+   "axis_lo": -20.454316666733348,
+   "axis_hi": 22.106610949894602,
+   "density_max": 29014.0,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv"
+  },
+  {
+   "panel": "b",
+   "key": "ours",
+   "model": "Our model",
+   "set": "all",
+   "target": "solv",
+   "label": "Solvation",
+   "n": 275303,
+   "mae": 0.711196615808571,
+   "mae_lo": NaN,
+   "mae_hi": NaN,
+   "mae_zero": NaN,
+   "r": 0.7077391620301273,
+   "axis_lo": -16.606507819911858,
+   "axis_hi": 24.01960354194577,
+   "density_max": 63900.0,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv"
+  },
+  {
+   "panel": "b",
+   "key": "ours",
+   "model": "Our model",
+   "set": "all",
+   "target": "barrier",
+   "label": "Barrier",
+   "n": 275303,
+   "mae": 0.9035359722908387,
+   "mae_lo": NaN,
+   "mae_hi": NaN,
+   "mae_zero": NaN,
+   "r": 0.8787386490417773,
+   "axis_lo": -24.821147684443744,
+   "axis_hi": 26.307376061275534,
+   "density_max": 41932.0,
+   "source": "/gpfs/tmp_cpu2/yeseo1ee/rel2/scratch/cv"
+  }
+ ]
+}

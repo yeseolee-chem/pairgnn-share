@@ -1,0 +1,8 @@
+# Generated files that do not belong in the repository.
+# Stage outputs and the unpacked token files: pipeline/paths.py WORK = $PAIRGNN_WORK, default <repo>/work
+/work/
+__pycache__/
+*.pyc
+pipeline/model/logs/*.out
+# Do NOT ignore upstream_data/ (fixed inputs, incl. upstream_data/tokens/tokens_NN.tar.gz) or the vendored code under
+# pipeline/*/ (vendor/, d1_export/): they are committed.

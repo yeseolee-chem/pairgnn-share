@@ -1,0 +1,48 @@
+#!/bin/bash
+# ubai/bin/lfs: stand-in on the Slurm cluster for "lfs quota -u USER /scratch" (the Lustre table) of the PBS cluster.
+# No calling code is changed: env.sh sets LFS to this file and puts its folder first in PATH.
+#   Read by: worker_pool.sh quota_read ($2 kb, $4 kb limit, $6 files, $8 file limit), main_submit.sh save_quota and
+#   status, cycle_tools.py lfs_quota, preflight.py
+# Compute nodes cannot read the GPFS quota (mmlsquota: "GPFS is down on this node"; quota does not know GPFS).
+# So usage = one reading taken on the login node + the growth of the d1 tree (B) since then:
+#   ubai/quota_base.txt  the reference (written by ubai/quota_base.sh: the login reading of quota_login.txt + the size
+#                        of B at the same time)
+#   $Q/.ubai_du          the current size of B "kb files time"; measured again (one find) when older than 600 s. While
+#                        another job measures, the previous value is used (only one less than 1 hour old).
+#   limit = soft quota (300 GiB, 10,240,000 files). Usage changes outside B (other work) are not counted; the relay
+#   writes the value to its log in every generation.
+# Without a reference, or when B cannot be measured, prints nothing and returns rc 1 (every caller fails safe).
+[ "${1:-}" = quota ] || { echo "lfs(ubai): quota 만 한다" >&2; exit 2; }
+u=${USER:-$(id -un)}; [ "${2:-}" = -u ] && u=${3:-$u}
+B=/path/to/work/d1
+BASE=$B/d1_run/ubai/quota_base.txt
+DU=$B/d1_scratch/queue/.ubai_du
+[ -s "$BASE" ] || exit 1
+read -r kb0 f0 kbs fs t0 du_kb0 du_f0 tdu < <(awk '{for(i=1;i<=NF;i++){split($i,a,"="); v[a[1]]=a[2]}} END{print v["kb_used"], v["f_used"], v["kb_soft"], v["f_soft"], v["t"], v["du_kb"], v["du_f"], v["t_du"]}' "$BASE")
+for x in "$kb0" "$f0" "$kbs" "$fs" "$du_kb0" "$du_f0"; do [[ "$x" =~ ^[0-9]+$ ]] || exit 1; done
+now=$(date +%s)
+measure() {
+    local lk=$DU.lock tmp=$DU.$$ age
+    if mkdir "$lk" 2>/dev/null; then
+        find "$B" -xdev -printf '%b\n' 2>/dev/null | awk -v t="$now" '{s += $1; n++} END {if (n > 0) printf "%d %d %d\n", s / 2, n, t}' > "$tmp" \
+            && [ -s "$tmp" ] && mv "$tmp" "$DU"
+        rm -f "$tmp"; rmdir "$lk" 2>/dev/null
+    else
+        age=$(( now - $(stat -c %Y "$lk" 2>/dev/null || echo "$now") ))
+        [ "$age" -gt 1800 ] && rmdir "$lk" 2>/dev/null          # lock left behind by a measuring job that died
+        # without a usable previous value (less than 1 hour old), wait for the measuring job to finish (several
+        # workers starting together; at most 5 min)
+        local t; t=$(awk '{print $3}' "$DU" 2>/dev/null)
+        if ! [[ "${t:-}" =~ ^[0-9]+$ ]] || [ $(( now - t )) -ge 3600 ]; then
+            for _ in $(seq 1 60); do [ -d "$lk" ] || break; sleep 5; done
+        fi
+    fi
+}
+dkb=; df=; dt=; [ -f "$DU" ] && read -r dkb df dt < "$DU"
+[[ "${dt:-}" =~ ^[0-9]+$ ]] && [ $(( now - dt )) -lt 600 ] || { measure; [ -f "$DU" ] && read -r dkb df dt < "$DU"; }
+[[ "${dkb:-}" =~ ^[0-9]+$ && "${df:-}" =~ ^[0-9]+$ && "${dt:-}" =~ ^[0-9]+$ ]] && [ $(( now - dt )) -lt 3600 ] || exit 1
+kb=$(( kb0 + dkb - du_kb0 )); f=$(( f0 + df - du_f0 ))
+[ "$kb" -ge 0 ] || kb=0; [ "$f" -ge 0 ] || f=0
+echo "Disk quotas for usr $u (GPFS gpfs, UBAI: login reading $(date -d @"$t0" '+%F %T') + d1 tree growth since; tree measured $(( now - dt ))s ago):"
+echo "     Filesystem  kbytes   quota   limit   grace   files   quota   limit   grace"
+echo "       /scratch $kb $kbs $kbs - $f $fs $fs -"

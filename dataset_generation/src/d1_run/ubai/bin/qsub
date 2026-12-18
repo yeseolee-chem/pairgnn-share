@@ -1,0 +1,57 @@
+#!/bin/bash
+# ubai/bin/qsub: stand-in on the Slurm cluster for the "qsub" of the PBS cluster. Called by nurion/main_submit.sh
+# submit_plan and d0check (the long and SKL pools are switched off in the config).
+#   qsub -N <name> -l walltime=HH:MM:SS -v "K=V,K=V,..." <script>   ->   sbatch; on success one line "<job id>.pbs" (the
+#   PBS form: main_submit looks for ^[0-9]+\., cycle_tools submitted_jobs reads "<id>.pbs" from submissions.log).
+#   On failure, the message of sbatch and rc 1.
+# What it changes
+#   - wall time: always --time=48:00:00. The worker's own deadline stays WALL_H of -v, as on the PBS cluster (d0check: 12).
+#   - cores = SLOTS x NC, memory = SLOTS x 48G, partition cpu1,cpu2 (whichever is free first; QSUB_PARTITION
+#     overrides it)
+#   - environment: only the -v variables and the tuning values of ubai/relay.conf (SPEED, QUOTA_KB_FRAC, TMP_MIN_GB) are
+#     passed, not the rest of the calling shell's environment (on the PBS cluster every job started from a new login shell).
+#     worker.pbs reads env.sh for the rest.
+#   - --comment="d1 gen=<GEN> <token>": a token unique to each submission. When sbatch reports a failure but the job was
+#     created (time-out), the job is found by its token and its id returned, so that main_submit does not submit the
+#     same worker again. The adopt step of the relay also matches jobs.tsv through this comment.
+set -uo pipefail
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+name=d1w; queue=normal; vars=""
+while [ $# -gt 1 ]; do
+    case "$1" in
+        -N) name=$2; shift 2 ;;
+        -q) queue=$2; shift 2 ;;
+        -l) shift 2 ;;                       # walltime, select: the Slurm values are set below
+        -v) vars=$2; shift 2 ;;
+        *)  echo "qsub(ubai): 모르는 인자 $1"; exit 1 ;;
+    esac
+done
+script=${1:?qsub(ubai): 스크립트가 없다}
+[ "$queue" = normal ] || { echo "qsub(ubai): 큐 '$queue' 는 UBAI 에 없다 (long · SKL 풀은 config 에서 꺼져 있다)"; exit 1; }
+ev=(); SL=1; NCV=8; GENV=""
+IFS=, read -ra kv <<< "$vars"
+for x in "${kv[@]}"; do
+    [[ "$x" =~ ^[A-Za-z_][A-Za-z0-9_]*=.*$ ]] || { echo "qsub(ubai): 변수 꼴이 아니다: '$x'"; exit 1; }
+    ev+=("$x")
+    case "$x" in SLOTS=*) SL=${x#SLOTS=} ;; NC=*) NCV=${x#NC=} ;; GEN=*) GENV=${x#GEN=} ;; esac
+done
+[[ "$SL" =~ ^[0-9]+$ && "$NCV" =~ ^[0-9]+$ ]] || { echo "qsub(ubai): SLOTS=$SL NC=$NCV"; exit 1; }
+if [ -f "$HERE/relay.conf" ]; then
+    while IFS='=' read -r k v; do
+        case "$k" in SPEED|QUOTA_KB_FRAC|TMP_MIN_GB)
+            printf '%s\n' "${ev[@]}" | grep -q "^$k=" || ev+=("$k=${v%%[[:space:]#]*}") ;; esac
+    done < <(grep -E '^(SPEED|QUOTA_KB_FRAC|TMP_MIN_GB)=' "$HERE/relay.conf")
+fi
+tok="q$$.$(date +%s%N)"
+out=$(env -i HOME="$HOME" USER="${USER:-$(id -un)}" LOGNAME="${USER:-$(id -un)}" PATH=/usr/bin:/bin LANG=C "${ev[@]}" \
+      sbatch --parsable -J "$name" -p "${QSUB_PARTITION:-cpu1,cpu2}" --nodes=1 --ntasks=1 --cpus-per-task=$(( SL * NCV )) --mem=$(( SL * 48 ))G \
+             --time=48:00:00 --no-requeue --export=ALL --comment="d1 gen=$GENV $tok" "$script" 2>&1)
+rc=$?
+id=${out%%;*}
+if [ $rc -eq 0 ] && [[ "$id" =~ ^[0-9]+$ ]]; then echo "$id.pbs"; exit 0; fi
+for _ in 1 2 3; do              # failure reported, but the job may have been created: look for it by the token
+    sleep 10
+    id=$(squeue -h -u "${USER:-$(id -un)}" -n "$name" -o "%A|%k" 2>/dev/null | awk -F"|" -v t="$tok" "index(\$2, t) {print \$1; exit}")
+    [[ "$id" =~ ^[0-9]+$ ]] && { echo "$id.pbs"; exit 0; }
+done
+echo "qsub(ubai): sbatch 실패 (rc=$rc): $(echo "$out" | tr "\n" " ")"; exit 1

@@ -1,0 +1,124 @@
+{
+ "mid": "V0042",
+ "key": "dipolarophile:CC(=O)C1=CC2CCC1C2",
+ "kind": "dipolarophile",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 22,
+ "n_rxn": 14,
+ "e_min_eh": -425.313759364957,
+ "n_forms": 2,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T01320",
+   "rep_frag": 2,
+   "rep_rxn": 1001320,
+   "e_label_eh": -425.313759364957,
+   "e_hf_eh": -422.806329000876,
+   "sig": "CC(=O)C1=C[C@@H]2CC[C@H]1C2",
+   "n_members": 1,
+   "members": [
+    "T01320/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -29.446045431823
+  },
+  {
+   "idx": 1,
+   "rep_job": "T00188",
+   "rep_frag": 2,
+   "rep_rxn": 1000188,
+   "e_label_eh": -425.311769290439,
+   "e_hf_eh": -422.804657746987,
+   "sig": "CC(=O)C1=C[C@@H]2CC[C@H]1C2",
+   "n_members": 13,
+   "members": [
+    "T00188/frag2",
+    "T00191/frag2",
+    "T01936/frag2",
+    "T00725/frag2",
+    "T00190/frag2",
+    "T00726/frag2",
+    "T00727/frag2",
+    "T01319/frag2",
+    "T00724/frag2",
+    "T01935/frag2",
+    "T00189/frag2",
+    "T01934/frag2",
+    "T01937/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -29.446130769253
+  }
+ ],
+ "conf_counts": {
+  "n_run": 304,
+  "n_xtb_ok": 304,
+  "graph": 0,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 302,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 304
+  },
+  "wall_s": 9.833624839782715,
+  "busy_s": 77.66102027893066
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.11541438102722168
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 297,
+  "after_prune_rmsd": 2,
+  "n_forms": 2,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 2.6895763874053955
+ },
+ "dedupe": {
+  "n_examined": 302,
+  "n_dup_of_form": 302,
+  "n_dup_of_search": 0,
+  "n_chosen": 0,
+  "wall_s": 0.3496532440185547,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 0,
+ "n_dft_started": 0,
+ "n_dft_fail": 0,
+ "n_ok": 0,
+ "statuses": {},
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [],
+ "v_best": null,
+ "repro": null,
+ "core_h": {
+  "alloc": 0.028918684323628742,
+  "busy": 0.027805818451775446,
+  "by_stage": {
+   "conf": 0.028918684323628742,
+   "opt": 0.0,
+   "freq": 0.0,
+   "sp": 0.0
+  }
+ },
+ "finished": "2026-10-23 14:35:54"
+}

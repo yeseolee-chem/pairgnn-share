@@ -1,0 +1,13 @@
+task_id,exp,priority,type,job_id,stages,arg
+T00019,PILOT,0,chain,T00019,ts;stereo;ref;inputs;sp;label,
+T00879,PILOT,0,chain,T00879,ts;stereo;ref;inputs;sp;label,
+T01914,PILOT,0,chain,T01914,ts;stereo;ref;inputs;sp;label,
+T01916,PILOT,0,chain,T01916,ts;stereo;ref;inputs;sp;label,
+T01165,PILOT,0,chain,T01165,ts;stereo;ref;inputs;sp;label,
+T01206,PILOT,0,chain,T01206,ts;stereo;ref;inputs;sp;label,
+T02894,PILOT,0,chain,T02894,ts;stereo;ref;inputs;sp;label,
+T02935,PILOT,0,chain,T02935,ts;stereo;ref;inputs;sp;label,
+T00836,PILOT,0,chain,T00836,ts;stereo;ref;inputs;sp;label,
+T10385,PILOT,0,chain,T10385,ts;stereo;ref;inputs;sp;label,
+C0020,PILOT,0,chain,C0020,ts;stereo;ref;inputs;sp;label,
+C0105,PILOT,0,chain,C0105,ts;stereo;ref;inputs;sp;label,

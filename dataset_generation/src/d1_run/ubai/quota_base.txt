@@ -1,0 +1,1 @@
+kb_used=259148784 kb_soft=314572800 kb_hard=325058560 f_used=1368370 f_soft=10240000 t=1791850763 src=mmlsquota_login_gate1 du_kb=17939321 du_f=58425 t_du=1791851401

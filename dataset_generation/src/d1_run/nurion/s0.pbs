@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -V
+#PBS -N d1s0
+#PBS -q normal
+#PBS -l select=1:ncpus=68:mpiprocs=1:ompthreads=68
+#PBS -l walltime=12:00:00
+#PBS -A etc
+#PBS -r n
+#PBS -j oe
+#PBS -o /path/to/scratch/d1_run/nurion/s0.pbslog
+# =====================================================================
+# Pre-run host check -- runs s0_host.sh on a compute node.
+#   cd /path/to/scratch/d1_run && qsub nurion/s0.pbs
+# Result: /path/to/scratch/d1_run/S0_REPORT.md (last line `## S0 PASS` or `## S0 FAIL`)
+# Same environment as the worker: nurion/env.sh -> (inside s0_host.sh) run_env.sh.
+# Cores per reaction = config cpus_per_task.
+# =====================================================================
+set -uo pipefail
+RUN_DIR=/path/to/scratch/d1_run
+cd "$RUN_DIR" || exit 1
+source "$RUN_DIR/nurion/env.sh" || { echo "env.sh 를 읽지 못했다"; exit 2; }
+export OMPI_MCA_hwloc_base_binding_policy=none
+export RUN_DIR D1P_CONFIG="$RUN_DIR/config_run.yaml"
+export SLURM_CPUS_PER_TASK=$("$D1_PY" -c "import yaml;print(yaml.safe_load(open('$D1P_CONFIG'))['cpus_per_task'])")
+echo "===== S0 $(date -Is) node $(uname -n) PBS_JOBID=${PBS_JOBID:-} SLURM_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK ====="
+bash "$RUN_DIR/s0_host.sh"; rc=$?
+echo "===== S0 끝 $(date -Is) rc=$rc ($( [ $rc -eq 0 ] && echo PASS || echo FAIL)) — $RUN_DIR/S0_REPORT.md ====="
+exit $rc

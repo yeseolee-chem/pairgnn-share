@@ -1,0 +1,61 @@
+core,dipole_no,dipole,skeleton,skeleton_slide,skeleton_name,dipole_template,triad,typ
+3A,3,nitrile oxide,A,A,alkene,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3Ap,3,nitrile oxide,Ap,A',2-methylpropene,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3AppE,3,nitrile oxide,AppE,A'',(E)-2-butene,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3AppZ,3,nitrile oxide,AppZ,A'',(Z)-2-butene,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3B,3,nitrile oxide,B,B,norbornene,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3Bp,3,nitrile oxide,Bp,B',2;3-dimethylnorbornene,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3C,3,nitrile oxide,C,C,alkyne,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3Cp,3,nitrile oxide,Cp,C',2-butyne,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3D,3,nitrile oxide,D,D,cyclooctyne,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3Dp,3,nitrile oxide,Dp,D',3;3-dimethylcyclooctyne,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3DppC,3,nitrile oxide,DppC,D'',cis-3;8-dimethylcyclooctyne,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+3DppT,3,nitrile oxide,DppT,D'',trans-3;8-dimethylcyclooctyne,*C#[N+][O-],[#6]#[N+]-[O-],propargyl-allenyl
+5A,5,azide,A,A,alkene,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5Ap,5,azide,Ap,A',2-methylpropene,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5AppE,5,azide,AppE,A'',(E)-2-butene,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5AppZ,5,azide,AppZ,A'',(Z)-2-butene,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5B,5,azide,B,B,norbornene,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5Bp,5,azide,Bp,B',2;3-dimethylnorbornene,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5C,5,azide,C,C,alkyne,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5Cp,5,azide,Cp,C',2-butyne,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5D,5,azide,D,D,cyclooctyne,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5Dp,5,azide,Dp,D',3;3-dimethylcyclooctyne,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5DppC,5,azide,DppC,D'',cis-3;8-dimethylcyclooctyne,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+5DppT,5,azide,DppT,D'',trans-3;8-dimethylcyclooctyne,*[N-][N+]#N,[N]#[N+]-[N-],propargyl-allenyl
+6A,6,azomethine ylide,A,A,alkene,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6Ap,6,azomethine ylide,Ap,A',2-methylpropene,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6AppE,6,azomethine ylide,AppE,A'',(E)-2-butene,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6AppZ,6,azomethine ylide,AppZ,A'',(Z)-2-butene,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6B,6,azomethine ylide,B,B,norbornene,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6Bp,6,azomethine ylide,Bp,B',2;3-dimethylnorbornene,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6C,6,azomethine ylide,C,C,alkyne,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6Cp,6,azomethine ylide,Cp,C',2-butyne,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6D,6,azomethine ylide,D,D,cyclooctyne,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6Dp,6,azomethine ylide,Dp,D',3;3-dimethylcyclooctyne,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6DppC,6,azomethine ylide,DppC,D'',cis-3;8-dimethylcyclooctyne,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+6DppT,6,azomethine ylide,DppT,D'',trans-3;8-dimethylcyclooctyne,*C=[N+]([CH2-])C,[#6]=[N+]-[CH2-],allyl
+8A,8,nitrone,A,A,alkene,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8Ap,8,nitrone,Ap,A',2-methylpropene,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8AppE,8,nitrone,AppE,A'',(E)-2-butene,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8AppZ,8,nitrone,AppZ,A'',(Z)-2-butene,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8B,8,nitrone,B,B,norbornene,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8Bp,8,nitrone,Bp,B',2;3-dimethylnorbornene,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8C,8,nitrone,C,C,alkyne,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8Cp,8,nitrone,Cp,C',2-butyne,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8D,8,nitrone,D,D,cyclooctyne,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8Dp,8,nitrone,Dp,D',3;3-dimethylcyclooctyne,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8DppC,8,nitrone,DppC,D'',cis-3;8-dimethylcyclooctyne,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+8DppT,8,nitrone,DppT,D'',trans-3;8-dimethylcyclooctyne,*C=[N+](C)[O-],[#6]=[N+]-[O-],allyl
+11A,11,carbonyl ylide,A,A,alkene,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11Ap,11,carbonyl ylide,Ap,A',2-methylpropene,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11AppE,11,carbonyl ylide,AppE,A'',(E)-2-butene,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11AppZ,11,carbonyl ylide,AppZ,A'',(Z)-2-butene,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11B,11,carbonyl ylide,B,B,norbornene,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11Bp,11,carbonyl ylide,Bp,B',2;3-dimethylnorbornene,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11C,11,carbonyl ylide,C,C,alkyne,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11Cp,11,carbonyl ylide,Cp,C',2-butyne,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11D,11,carbonyl ylide,D,D,cyclooctyne,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11Dp,11,carbonyl ylide,Dp,D',3;3-dimethylcyclooctyne,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11DppC,11,carbonyl ylide,DppC,D'',cis-3;8-dimethylcyclooctyne,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl
+11DppT,11,carbonyl ylide,DppT,D'',trans-3;8-dimethylcyclooctyne,*C=[O+][CH2-],[#6]=[O+]-[CH2-],allyl

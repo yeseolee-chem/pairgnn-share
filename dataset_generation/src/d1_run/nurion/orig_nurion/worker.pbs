@@ -1,0 +1,29 @@
+#!/bin/bash
+#PBS -V
+#PBS -N d1w
+#PBS -q normal
+#PBS -l select=1:ncpus=68:mpiprocs=1:ompthreads=68
+#PBS -l walltime=48:00:00
+#PBS -A etc
+#PBS -r n
+#PBS -j oe
+#PBS -o /path/to/scratch/d1_scratch/queue/pbslog/
+# =====================================================================
+# Worker of the DFT run (stage 1) -- on one node, SLOTS slots work through the task pool (worker_pool.sh).
+# Do not qsub this directly. nurion/main_submit.sh (canary, cycle, submit) submits it after the checks pass.
+# The worker submits nothing (generation scheme: cycle is run by hand every 48 h).
+#   variables (qsub -v): GEN SLOTS NC WALL_H SIZE_MIN SIZE_MAX TASKS
+#   -r n: keeps PBS from rerunning the same job id after a node failure. After a rerun the job's old claims would
+#         look like claims of a "live job" and could not be taken over. The reactions of a dead job are taken over
+#         by another worker of the same generation or continued by the next generation.
+# Log: /path/to/scratch/d1_scratch/queue/log/worker.<job id>.log (readable while the job runs)
+# =====================================================================
+set -uo pipefail
+RUN_DIR=/path/to/scratch/d1_run
+# Same environment as the trial run (modules, PATH, venv, PILOT_DIR, OMPI settings). Without it nothing is done.
+source "$RUN_DIR/nurion/env.sh" || { echo "env.sh 를 읽지 못했다"; exit 2; }
+# Several mpirun processes run at once on one node. Unless binding is turned off, each one binds from core 0
+# and they can pile up on the same cores (with np <= 2 the OpenMPI default is core binding).
+export OMPI_MCA_hwloc_base_binding_policy=none
+export RUN_DIR
+exec bash "$RUN_DIR/worker_pool.sh"

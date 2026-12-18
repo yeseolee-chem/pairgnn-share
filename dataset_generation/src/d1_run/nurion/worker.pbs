@@ -1,0 +1,72 @@
+#!/bin/bash
+#SBATCH --job-name=d1w
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+#SBATCH --time=48:00:00
+#SBATCH --no-requeue
+#SBATCH --output=/path/to/work/d1/d1_scratch/queue/pbslog/%j.OU
+# =====================================================================
+# Worker of the DFT run (stage 1) -- Slurm version. The PBS version is nurion/orig_nurion/worker.pbs.
+# Same job: read env.sh and run worker_pool.sh. SLOTS slots work through the task pool (on the Slurm cluster 1 slot x 8 cores
+# per job).
+# Do not sbatch this directly. nurion/main_submit.sh (submit, d0check) submits it through ubai/bin/qsub
+# (the qsub shim passes only the -v variables and sets cores = SLOTS x NC, memory = SLOTS x 48G).
+#   variables: GEN SLOTS NC WALL_H SIZE_MIN SIZE_MAX TASKS (+ MANIFEST PACK for d0check),
+#              SPEED QUOTA_KB_FRAC TMP_MIN_GB (ubai/relay.conf)
+#   --no-requeue: same as #PBS -r n on the PBS cluster. On a rerun with the same job id the job's old claims would look like
+#                 claims of a "live job" and could not be taken over.
+# Node-local folder: on the PBS cluster, PBS created and removed a tmpfs $TMPDIR (/var/tmp/pbs.<job>) for every job.
+#   /tmp on the Slurm cluster is also tmpfs (node memory) but is neither created nor removed per job -> create
+#   /tmp/d1w.$USER.<job> and
+#   remove it at exit (wall-time TERM included).
+#   Never fall back to the shared GPFS scratch (same rule as run_task.sh) -- if the folder cannot be created,
+#   worker_pool is not started, rc 2.
+# Log: /path/to/work/d1/d1_scratch/queue/log/worker.<job id>.log
+# =====================================================================
+set -uo pipefail
+RUN_DIR=/path/to/work/d1/d1_run
+Q=/path/to/work/d1/d1_scratch/queue
+source "$RUN_DIR/nurion/env.sh" || { echo "env.sh 를 읽지 못했다"; exit 2; }
+export PBS_JOBID=$SLURM_JOB_ID                      # worker_pool.sh job id (Slurm ~1.0e6, PBS ~2.4e7: no overlap)
+echo "[$(date '+%F %T')] d1w $SLURM_JOB_ID on $(hostname -s) · cpus ${SLURM_CPUS_PER_TASK:-?} · GEN=${GEN:-?} SLOTS=${SLOTS:-?} NC=${NC:-?} SPEED=${SPEED:-1}"
+
+# 1) Remove folders of my dead workers left on this node. Read squeue once and trust the list only if this job is
+#    in it; remove only folders whose job is not in the list and whose heartbeat (.alive) and folder are both
+#    unchanged for over 15 min.
+ids=$(squeue -h -u "$USER" -o %A </dev/null 2>/dev/null) && echo "$ids" | grep -qx "$SLURM_JOB_ID" && \
+for d in /tmp/d1w."$USER".*; do
+    [ -d "$d" ] || continue
+    j=${d##*.}; [[ "$j" =~ ^[0-9]+$ ]] && [ "$j" != "$SLURM_JOB_ID" ] || continue
+    echo "$ids" | grep -qx "$j" && continue
+    [ -n "$(find "$Q/workers/$j.alive" -mmin -15 2>/dev/null)" ] && continue
+    [ -n "$(find "$d" -maxdepth 0 -mmin +15 2>/dev/null)" ] || continue
+    rm -rf "$d" && echo "  남은 폴더 지움: $d"
+done
+
+# 2) Node-local folder. TMP_MIN_GB must be free for each d1 job on this node, the other ones included
+#    (tmpfs uses node memory).
+T=/tmp/d1w.$USER.$SLURM_JOB_ID
+n=$(ls -d /tmp/d1w."$USER".* 2>/dev/null | grep -vxF "$T" | wc -l)
+f=$(df -Pk /tmp 2>/dev/null | awk 'NR==2{print $4}')
+need=$(( ${TMP_MIN_GB:-20} * (n + 1) * 1048576 ))
+[ "${f:-0}" -ge "$need" ] || { echo "/tmp 여유 ${f:-?} KB < 필요 $need KB (이 노드의 d1 잡 $n 개 + 이 잡) — worker 를 띄우지 않는다"; exit 2; }
+mkdir -p "$T" || { echo "노드 로컬 폴더를 만들 수 없다: $T"; exit 2; }
+export TMPDIR=$T
+trap 'rm -rf "$T"' EXIT
+trap 'exit 143' TERM INT HUP
+
+# 3) If the quota cannot be read, do not start the worker (worker_pool would recheck every 10 min until the wall
+#    time). Retry every 30 s, up to 10 times
+for i in $(seq 1 10); do
+    "$LFS" quota -u "$USER" /scratch >/dev/null 2>&1 && break
+    [ "$i" = 10 ] && { echo "쿼터를 읽지 못했다 ($LFS, 10번) — worker 를 띄우지 않는다"; exit 2; }
+    sleep 30
+done
+
+# Several mpirun processes run at once on one node. Unless binding is turned off, each binds from core 0 and they
+# can pile up on the same cores.
+export OMPI_MCA_hwloc_base_binding_policy=none
+export RUN_DIR
+bash "$RUN_DIR/worker_pool.sh"

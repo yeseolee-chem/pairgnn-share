@@ -1,0 +1,4 @@
+# PY_LABELS - stage labels (make_labels.py, vendored aggregate_run.py). Python 3.9.5
+PyYAML==6.0.3
+numpy==2.0.2
+networkx==3.2.1

@@ -1,0 +1,10 @@
+{
+ "n_keys": 964,
+ "n_constrained_keys": 445,
+ "n_constrained_excluded_from_a": 86,
+ "n_a": 95,
+ "n_b": 82,
+ "n_a_and_b": 45,
+ "n_c": 20,
+ "n_targets": 152
+}

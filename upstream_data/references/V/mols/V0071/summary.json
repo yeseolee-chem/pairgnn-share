@@ -1,0 +1,188 @@
+{
+ "mid": "V0071",
+ "key": "dipolarophile:CSc1ccc(C2=CC3CCC2C3)cc1",
+ "kind": "dipolarophile",
+ "groups": [
+  "c"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 31,
+ "n_rxn": 15,
+ "e_min_eh": -941.156320438021,
+ "n_forms": 2,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T03723",
+   "rep_frag": 2,
+   "rep_rxn": 1003723,
+   "e_label_eh": -941.156320438021,
+   "e_hf_eh": -937.218432211517,
+   "sig": "CSc1ccc(C2=C[C@@H]3CC[C@H]2C3)cc1",
+   "n_members": 9,
+   "members": [
+    "T03723/frag2",
+    "T04270/frag2",
+    "T03202/frag2",
+    "T04902/frag2",
+    "T03724/frag2",
+    "T04903/frag2",
+    "T03201/frag2",
+    "T03721/frag2",
+    "T03203/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -41.369635808709
+  },
+  {
+   "idx": 1,
+   "rep_job": "T05530",
+   "rep_frag": 2,
+   "rep_rxn": 1005530,
+   "e_label_eh": -941.156151680021,
+   "e_hf_eh": -937.218277797451,
+   "sig": "CSc1ccc(C2=C[C@@H]3CC[C@H]2C3)cc1",
+   "n_members": 6,
+   "members": [
+    "T05530/frag2",
+    "T04901/frag2",
+    "T03722/frag2",
+    "T04269/frag2",
+    "T04904/frag2",
+    "T03204/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -41.369653178123
+  }
+ ],
+ "conf_counts": {
+  "n_run": 315,
+  "n_xtb_ok": 315,
+  "graph": 0,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 313,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 315
+  },
+  "wall_s": 38.719260692596436,
+  "busy_s": 305.6854872703552
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.21580815315246582
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 299,
+  "after_prune_rmsd": 13,
+  "n_forms": 2,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 9.47782826423645
+ },
+ "dedupe": {
+  "n_examined": 313,
+  "n_dup_of_form": 312,
+  "n_dup_of_search": 0,
+  "n_chosen": 1,
+  "wall_s": 0.5702815055847168,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 1,
+ "n_dft_started": 1,
+ "n_dft_fail": 0,
+ "n_ok": 1,
+ "statuses": {
+  "ok": 1
+ },
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [
+  {
+   "cid": "c0",
+   "tag": "etkdg",
+   "idx": 195,
+   "e_xtb_eh": -41.367016795298,
+   "start_xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0071/chosen/c0.xyz",
+   "status": "ok",
+   "steps": {
+    "opt1": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 572.020786523819,
+     "ncpu": 8,
+     "e_opt_eh": -940.43352490256,
+     "n_cycles": 24,
+     "orca_s": 571.972,
+     "host": "n107.hpc",
+     "xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0071/c0/opt1.xyz"
+    },
+    "freq1": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 274.28462171554565,
+     "ncpu": 8,
+     "orca_s": 274.235,
+     "host": "n107.hpc",
+     "n_neg": 0,
+     "neg_cm": [],
+     "n_below_tol": 0,
+     "imag_tol_cm": -50.0,
+     "lowest_real_cm": 35.01869463212001,
+     "g_minus_eel_eh": 0.22311572
+    },
+    "check": {
+     "status": "ok"
+    }
+   },
+   "n_neg_first": 0,
+   "displaced": false,
+   "final_xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0071/c0/final.xyz",
+   "e_label_eh": -941.156088999639,
+   "e_hf_eh": -937.218237653026,
+   "sp_label_status": "ok",
+   "sp_hf_status": "ok",
+   "inp_label": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0071/c0/sp_label.inp",
+   "inp_hf": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0071/c0/sp_hf.inp",
+   "same_as_form": {
+    "idx": 1,
+    "rmsd_A": 0.01076583431729225,
+    "de_label_kcal": 0.03933253356147588
+   }
+  }
+ ],
+ "v_best": {
+  "cid": "c0",
+  "e_label_eh": -941.156088999639,
+  "e_hf_eh": -937.218237653026,
+  "xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0071/c0/final.xyz",
+  "inp_label": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0071/c0/sp_label.inp",
+  "inp_hf": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0071/c0/sp_hf.inp",
+  "lowering_kcal": -0.1452297773681682
+ },
+ "repro": null,
+ "core_h": {
+  "alloc": 2.649415832625495,
+  "busy": 2.0951021253400377,
+  "by_stage": {
+   "conf": 0.10893935945298937,
+   "opt": 1.2711573033862644,
+   "freq": 0.6095213815901015,
+   "sp": 0.6597977881961399
+  }
+ },
+ "finished": "2026-10-23 12:19:03"
+}

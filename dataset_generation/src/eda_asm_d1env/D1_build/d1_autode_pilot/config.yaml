@@ -1,0 +1,66 @@
+# Stage-1 TS search code — config. Method parameters are FROZEN (they define parity with the labels of the
+# earlier development dataset); only the "host" block may be edited to fit the cluster.
+
+# ---------------------------------------------------------------- host (editable)
+repo_root: /path/to/EDA-ASM
+scratch: /path/to/work/d1_autode_pilot          # all heavy output; never committed
+conda_sh: /path/to/home/miniconda3/etc/profile.d/conda.sh
+conda_env: reactot
+venv: /path/to/EDA-ASM/D1_build/env/d1ade   # autodE 1.4.5 on top of reactot (install_env.sh); reactot itself has no autodE
+orca_bin: /path/to/home/orca_6_1_1_avx2/orca
+xtb_bin: /path/to/home/xtb-dist/bin/xtb
+mpi_root: /usr/mpi/gcc/openmpi-4.1.7a1
+g16_bin: null            # set to the g16 executable ONLY if the setup checks find Gaussian 16
+cpus_per_task: 8
+maxcore_mb: 3000         # autodE %maxcore per core (TS stage); SPs keep 3500 (frozen below)
+
+# ---------------------------------------------------------------- references of the earlier dataset (read-only)
+labels_all: labels_all.json                                   # relative to repo_root
+d0_profiles: /path/to/work/eda_asm_raw/dipolar_cycloaddition/extracted/full_dataset_profiles
+d0_csv: /path/to/work/eda_asm_raw/dipolar_cycloaddition/full_dataset.csv
+d0_inputs_standalone: /path/to/EDA-ASM/label_true/work/inputs   # frag*_{dist,rel}.inp
+d0_inputs_eda_smd: /path/to/work/eda_smd_relabel/inputs                              # SMD eda.inp
+
+# ---------------------------------------------------------------- method (FROZEN)
+ts_stage:                       # = TS search protocol of Stuyver, Jorner & Coley 2023, doi:10.1038/s41597-023-01977-8
+  engine: orca                  # orca | g16  (g16 only if g16_bin is set and the setup checks pass for it)
+  functional: B3LYP
+  dispersion: D3BJ
+  opt_basis: def2-SVP
+  sp_basis: def2-TZVP
+  solvent: water
+  solvation: smd
+  temp_K: 298.15
+  hmethod_conformers: false     # Stuyver, Jorner & Coley: ade.Config.hmethod_conformers = False
+  free_energy: true             # Stuyver, Jorner & Coley: calculate_reaction_profile(free_energy=True)
+  orca_optts_block: "\n%geom\nCalc_Hess true\nRecalc_Hess 30\nTrust -0.1\nMaxIter 100\nend"
+  # Recalc_Hess 30 / Trust -0.1 (fixed 0.1 bohr) / MaxIter 100 mirror the G16 settings of Stuyver, Jorner & Coley:
+  # Opt=(TS,CalcFC,NoEigenTest,MaxCycles=100,MaxStep=10,NoTrustUpdate,RecalcFC=30)
+  g16_ts: "Opt=(TS, CalcFC, NoEigenTest, MaxCycles=100, MaxStep=10, NoTrustUpdate, RecalcFC=30)"
+  g16_iop: "IOp(2/9=2000)"
+  g16_disp: "EmpiricalDispersion=GD3BJ"
+
+sp_stage:                       # = label_true (SMD_RELABEL.md); the setup checks test byte parity
+  eda_level: "B3LYP D3BJ def2-TZVP SMD(water) NoSym TightSCF"          # header gets EDA before TightSCF
+  frag_level: "B3LYP D3BJ def2-TZVP CPCM(water) NoSym TightSCF"        # + %cpcm smd block
+  frag_solv_block: "%cpcm\n  smd true\n  smdsolvent \"water\"\nend\n\n"
+  maxcore_mb: 3500
+  eda_nprocs: 1                 # the earlier labels ran EDA serially; energies do not depend on it
+  covalent_factor: 1.25         # fragmenter.FACTOR
+
+# ---------------------------------------------------------------- gates
+gates:
+  identity_tol: 1.0e-6          # |d1+d2+eint_spe-barrier|
+  bond_ref_tol: 0.02            # |E(AB)-E(eda_frag1)-E(eda_frag2) - Bond Energy|
+  closure_tol: 0.11             # |sum6ch - Bond| and 8-channel closure (ORCA table, max 0.108 in the earlier dataset)
+  enuc_tol_eh: 1.0e-6           # E_nuc(eda_fragk real atoms) == E_nuc(fragk_dist)
+  min_imag_cm: -40              # autodE Config.min_imag_freq
+  forming_max_A: 3.0            # > 3.0 -> flag_async (same as the earlier builder)
+  forming_min_A: 1.6
+  mode_share_min: 0.5           # forming-bond stretch share of the imaginary mode
+  d_min_kcal: -0.5              # d1,d2 below this -> reference is not the minimum
+  control_barrier_tol: 1.0      # control rows of the earlier dataset: |barrier(autodE path) - labels_all|
+  control_channel_tol: 1.0
+  control_dform_tol_A: 0.05
+
+seed: 20260929

@@ -1,0 +1,66 @@
+{
+ "unit": "3__f2",
+ "variant": "3",
+ "fold": 2,
+ "cell": {
+  "n_layers": 4,
+  "width": 64
+ },
+ "best_epoch": 114,
+ "tuning": [
+  {
+   "cell": {
+    "n_layers": 4,
+    "width": 64
+   },
+   "best_epoch": 114,
+   "val": 0.510591110191983,
+   "epochs": 144,
+   "seconds": 892.1252934932709
+  },
+  {
+   "cell": {
+    "n_layers": 4,
+    "width": 128
+   },
+   "best_epoch": 34,
+   "val": 0.5251126416515319,
+   "epochs": 64,
+   "seconds": 651.7151794433594
+  },
+  {
+   "cell": {
+    "n_layers": 6,
+    "width": 64
+   },
+   "best_epoch": 49,
+   "val": 0.5220353176561887,
+   "epochs": 79,
+   "seconds": 725.5057220458984
+  },
+  {
+   "cell": {
+    "n_layers": 6,
+    "width": 128
+   },
+   "best_epoch": 69,
+   "val": 0.5266717179735234,
+   "epochs": 99,
+   "seconds": 1493.9827136993408
+  }
+ ],
+ "seconds_final": [
+  878.3291919231415,
+  873.532589673996,
+  874.0711777210236,
+  873.9684808254242,
+  878.3412683010101
+ ],
+ "wall_seconds": 8153.509284257889,
+ "n_pairs": {
+  "train": 228655,
+  "test": 48527
+ },
+ "gpu": "NVIDIA A10",
+ "torch": "2.2.1+cu118"
+}

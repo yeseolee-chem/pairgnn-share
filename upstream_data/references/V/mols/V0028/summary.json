@@ -1,0 +1,116 @@
+{
+ "mid": "V0028",
+ "key": "dipolarophile:C=CSC",
+ "kind": "dipolarophile",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 10,
+ "n_rxn": 6,
+ "e_min_eh": -516.041174969126,
+ "n_forms": 2,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T01721",
+   "rep_frag": 2,
+   "rep_rxn": 1001721,
+   "e_label_eh": -516.041174969126,
+   "e_hf_eh": -514.637032984825,
+   "sig": "C=CSC",
+   "n_members": 3,
+   "members": [
+    "T01721/frag2",
+    "T00591/frag2",
+    "T00054/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -12.682383107949
+  },
+  {
+   "idx": 1,
+   "rep_job": "T00590",
+   "rep_frag": 2,
+   "rep_rxn": 1000590,
+   "e_label_eh": -516.038187968043,
+   "e_hf_eh": -514.634100601735,
+   "sig": "C=CSC",
+   "n_members": 3,
+   "members": [
+    "T00590/frag2",
+    "T01720/frag2",
+    "T00055/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -12.680933408529
+  }
+ ],
+ "conf_counts": {
+  "n_run": 304,
+  "n_xtb_ok": 304,
+  "graph": 0,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 302,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 304
+  },
+  "wall_s": 4.350625038146973,
+  "busy_s": 33.864952087402344
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.012023448944091797
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 298,
+  "after_prune_rmsd": 2,
+  "n_forms": 2,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 1.6817858219146729
+ },
+ "dedupe": {
+  "n_examined": 302,
+  "n_dup_of_form": 302,
+  "n_dup_of_search": 0,
+  "n_chosen": 0,
+  "wall_s": 0.16876935958862305,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 0,
+ "n_dft_started": 0,
+ "n_dft_fail": 0,
+ "n_ok": 0,
+ "statuses": {},
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [],
+ "v_best": null,
+ "repro": null,
+ "core_h": {
+  "alloc": 0.013833353254530166,
+  "busy": 0.013170951737297905,
+  "by_stage": {
+   "conf": 0.013833353254530166,
+   "opt": 0.0,
+   "freq": 0.0,
+   "sp": 0.0
+  }
+ },
+ "finished": "2026-10-23 15:39:04"
+}

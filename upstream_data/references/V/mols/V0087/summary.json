@@ -1,0 +1,183 @@
+{
+ "mid": "V0087",
+ "key": "dipolarophile:Cc1ccccc1C1=CC2CCC1C2",
+ "kind": "dipolarophile",
+ "groups": [
+  "a"
+ ],
+ "trial": false,
+ "status": "ok",
+ "code_version": "d1-ladder-v1",
+ "n_atoms": 30,
+ "n_rxn": 15,
+ "e_min_eh": -542.991597320776,
+ "n_forms": 2,
+ "forms": [
+  {
+   "idx": 0,
+   "rep_job": "T10015",
+   "rep_frag": 2,
+   "rep_rxn": 1010015,
+   "e_label_eh": -542.991597320776,
+   "e_hf_eh": -539.691808276494,
+   "sig": "Cc1ccccc1C1=C[C@@H]2CC[C@H]1C2",
+   "n_members": 11,
+   "members": [
+    "T10015/frag2",
+    "T08936/frag2",
+    "T09455/frag2",
+    "T08934/frag2",
+    "T08935/frag2",
+    "T09453/frag2",
+    "T10633/frag2",
+    "T11276/frag2",
+    "T09456/frag2",
+    "T10636/frag2",
+    "T08933/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -38.12887553436
+  },
+  {
+   "idx": 1,
+   "rep_job": "T10635",
+   "rep_frag": 2,
+   "rep_rxn": 1010635,
+   "e_label_eh": -542.99000236065,
+   "e_hf_eh": -539.690019342941,
+   "sig": "Cc1ccccc1C1=C[C@@H]2CC[C@H]1C2",
+   "n_members": 4,
+   "members": [
+    "T10635/frag2",
+    "T09454/frag2",
+    "T10016/frag2",
+    "T10634/frag2"
+   ],
+   "status": "ok",
+   "e_xtb_eh": -38.127989373397
+  }
+ ],
+ "conf_counts": {
+  "n_run": 304,
+  "n_xtb_ok": 304,
+  "graph": 0,
+  "stereo": 0,
+  "stereo_error": 0,
+  "valid": 302,
+  "xtb_failed": 0,
+  "statuses": {
+   "ok": 304
+  },
+  "wall_s": 29.00213623046875,
+  "busy_s": 229.41834473609924
+ },
+ "etkdg": {
+  "requested": 300,
+  "seed": 20261023,
+  "method": "ETKDGv3",
+  "prune_rms": -1.0,
+  "rdkit": "2024.03.2",
+  "embedded": 300,
+  "failed": false,
+  "wall_s": 0.3385188579559326
+ },
+ "rr": {
+  "requested": 300,
+  "generated": 300,
+  "after_prune_energy": 298,
+  "after_prune_rmsd": 2,
+  "n_forms": 2,
+  "seeds": "RandomState(20261023 + n)",
+  "autode": "1.4.5",
+  "rmsd_threshold": 0.3,
+  "wall_s": 7.6729576587677
+ },
+ "dedupe": {
+  "n_examined": 302,
+  "n_dup_of_form": 167,
+  "n_dup_of_search": 134,
+  "n_chosen": 1,
+  "wall_s": 0.4313328266143799,
+  "rule": "|dE_xtb| < 0.05 kcal/mol or heavy RMSD < 0.1 A (mirror + symmetry); forms first"
+ },
+ "stereo_check": "on",
+ "n_chosen": 1,
+ "n_dft_started": 1,
+ "n_dft_fail": 0,
+ "n_ok": 1,
+ "statuses": {
+  "ok": 1
+ },
+ "n_strict_imag": 0,
+ "n_imag_fail_within_d1_tol": 0,
+ "conformers": [
+  {
+   "cid": "c0",
+   "tag": "etkdg",
+   "idx": 100,
+   "e_xtb_eh": -38.125895842171,
+   "start_xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0087/chosen/c0.xyz",
+   "status": "ok",
+   "steps": {
+    "opt1": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 179.24486875534058,
+     "ncpu": 8,
+     "e_opt_eh": -542.407373877063,
+     "n_cycles": 9,
+     "orca_s": 179.206,
+     "host": "n107.hpc",
+     "xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0087/c0/opt1.xyz"
+    },
+    "freq1": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 176.47184419631958,
+     "ncpu": 8,
+     "orca_s": 176.432,
+     "host": "n107.hpc",
+     "n_neg": 0,
+     "neg_cm": [],
+     "n_below_tol": 0,
+     "imag_tol_cm": -50.0,
+     "lowest_real_cm": 41.75435550447352,
+     "g_minus_eel_eh": 0.22456879
+    },
+    "check": {
+     "status": "ok"
+    }
+   },
+   "n_neg_first": 0,
+   "displaced": false,
+   "final_xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0087/c0/final.xyz",
+   "e_label_eh": -542.988650342779,
+   "e_hf_eh": -539.688530333992,
+   "sp_label_status": "ok",
+   "sp_hf_status": "ok",
+   "inp_label": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0087/c0/sp_label.inp",
+   "inp_hf": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0087/c0/sp_hf.inp"
+  }
+ ],
+ "v_best": {
+  "cid": "c0",
+  "e_label_eh": -542.988650342779,
+  "e_hf_eh": -539.688530333992,
+  "xyz": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0087/c0/final.xyz",
+  "inp_label": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0087/c0/sp_label.inp",
+  "inp_hf": "/gpfs/tmp_cpu2/yeseo1ee/d1_ladder/V/mols/V0087/c0/sp_hf.inp",
+  "lowering_kcal": -1.849256612972127
+ },
+ "repro": null,
+ "core_h": {
+  "alloc": 1.4308187431759305,
+  "busy": 0.9612829664680693,
+  "by_stage": {
+   "conf": 0.08328564220004611,
+   "opt": 0.3983219305674235,
+   "freq": 0.39215965376959905,
+   "sp": 0.5570515166388618
+  }
+ },
+ "finished": "2026-10-23 12:42:54"
+}

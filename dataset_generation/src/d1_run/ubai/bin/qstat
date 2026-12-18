@@ -1,0 +1,20 @@
+#!/bin/bash
+# ubai/bin/qstat: stand-in on the Slurm cluster for the "qstat" of the PBS cluster. No calling code is changed:
+# env.sh sets QSTAT to this file and puts its folder first in PATH.
+#   qstat -u USER : my jobs in the column order of the PBS table (only what squeue shows: PD, R, CG, ...; no finished
+#                   jobs). $1 job id, $4 job name, $10 state (Q R E ...). Read by: worker_pool.sh alive_jobs (column 1),
+#                   main_submit.sh my_jobs (columns 1, 4, 10), cycle_tools.py alive_job_ids (column 1),
+#                   preflight.py pilot_jobs (column 1)
+#   qstat -B      : does the server answer (main_submit.sh my_jobs)
+#   qstat -f <id> : prints nothing (preflight.py pilot_jobs takes a job without " = " lines as not a trial job)
+# When squeue fails, prints nothing and returns rc != 0; every caller then does not trust the list. Does not read stdin.
+case "${1:-}" in
+    -B) exec squeue -h -u "${USER:-$(id -un)}" -o %A </dev/null >/dev/null ;;
+    -f) exit 0 ;;
+    -u) u=${2:-${USER:-$(id -un)}} ;;
+    *)  u=${USER:-$(id -un)} ;;
+esac
+out=$(squeue -h -u "$u" -o '%A %u %P %j %t %D %C %M %l' </dev/null 2>/dev/null) || exit 1
+echo "$out" | awk 'NF {st = $5; if (st == "PD" || st == "CF") st = "Q"; else if (st == "CG") st = "E"; else if (st == "S" || st == "ST") st = "S";
+                     print $1 ".ubai", $2, $3, $4, "-", $6, $7, "-", $9, st, $8}'
+exit 0
